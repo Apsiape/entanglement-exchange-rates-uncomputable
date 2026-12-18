@@ -1,0 +1,99 @@
+\section{The conversion question}\label{intro}
+A source produces identical copies of a shared pure state $X$. Three laboratories want copies of $Y$. They may do quantum operations locally and exchange classical messages (LOCC). How many copies of $Y$ can they obtain per copy of $X$ if the trace distance to the whole requested output must tend to zero? Write $R(X,Y)$ for the supremum. For finite rates we ask for rational approximations from exact amplitudes.
+
+With two laboratories and an entangled target, one divides the entropy of a reduced state of $X$ by that of $Y$. Concentration and dilution through maximally entangled pairs give this exchange rate \cite[Secs.~II--III and V]{bbps}. For three laboratories one might dispense with a common currency and compute each exchange rate on demand. Even unlimited running time, subject only to termination, does not suffice.
+
+A \emph{cube of side $D$} means $(\C^D)^{\otimes3}$. In the statements below a \emph{labelled product of links} is a coherent sum over a shared, locally orthogonal label. Within each label the vector factors into three bipartite pure states, one per link $AB,AC,BC$, up to local isometries. Trivial links are allowed. Excluding these products removes, in particular, the families that Vidal, D\"ur and Cirac reversibly convert to Bell pairs and GHZ states \cite[pp.~1--3]{vdc}. Full local ranks mean that each one-party reduced density matrix has full rank.
+
+\begin{mainthm}[Fixed dimension]\label{A}
+There exists a finite $D$ such that on each cube of side $d\ge D$ no algorithm, given $X,Y$ and a positive rational $\delta$, always returns a rational within $\delta$ of $R(X,Y)$. This holds for unit vectors with strictly positive rational real amplitudes and full local ranks, with neither vector a labelled product of links. The rates may be confined to any prescribed open interval about one.
+\end{mainthm}
+
+The bound \eqref{dimension} is explicit in the sizes of finite sets. It is very large and we do not evaluate it. The reduction allows the bit lengths of the rational amplitudes to grow. Bounding them as well would leave only finitely many pairs. The question for three qubits remains open.
+
+Allowing large rates lets us fix the accuracy in advance.
+\begin{mainthm}[Absolute error]\label{B}
+On the same cubes, with the same vector restrictions, no algorithm guarantees absolute error at most one. Here the rates are finite and unbounded across pairs. Both vectors may be required to lie in any fixed neighborhood of the uniform product vector.
+\end{mainthm}
+
+Theorem~\ref{A} concerns one algorithm for all precisions. On the near-one family we can additionally require a common positive lower bound on every score of both states in Vrana's formula. With this extra promise, continuity and compactness allow a finite table for each fixed accuracy. The tables cannot be computed uniformly as the tolerance shrinks.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=stealth, every node/.style={font=\small}]
+\draw[sea,thick,rounded corners] (0,0) rectangle (14.7,2.95);
+\node[sea] at (2.15,2.43) {\textbf{One fixed rule}};
+\node at (2.15,1.55) {wall densities};
+\node at (2.15,.87) {$1/L,\ 1/L^2$};
+\node at (7.15,2.43) {\textbf{Rate test}};
+\node at (7.15,1.55) {two balanced cuts};
+\node at (7.15,.87) {and $R\ge1$};
+\node[rust] at (12.29,2.43) {\textbf{Many copies}};
+\node at (12.29,1.55) {signs reveal a pairing};
+\node at (12.29,.87) {of the record slots};
+\draw[->,thick,sea] (3.93,1.25)--(5.15,1.25);
+\draw[->,thick,rust] (9.05,1.25)--(10.15,1.25);
+\draw[->,thick,rust] (12.28,.58)--(12.28,.34)--(2.16,.34)--(2.16,.58);
+\node[sea] at (2.15,-.33) {\S\ref{grid}};
+\node at (7.15,-.33) {\S\S\ref{states}--\ref{pull}};
+\node[rust] at (12.29,-.33) {\S\S\ref{matching}--\ref{local}};
+\end{tikzpicture}
+\caption{The size $L$ of a classical grid carries the program. Feasibility at every signal scale would give finite permutations meeting the rule and densities to arbitrary accuracy. Only the two densities in the left column depend on the program.}\label{fig}
+\end{figure}
+
+\paragraph{Where the difficulty lies.}
+A protocol may be adaptive and involve all three parties. To constrain every protocol we choose states for which two cut entropies would have to be preserved. This lets us bring a single vector back from the target into the source subspace. It reproduces many different entropy measurements at once. Weak qubit signals in this vector tell us which signs at different sites predict one another. Testing products of signs as well tells us how often the paired sites are simultaneously active. As Xiao observed for public flags \cite[Lemma~8]{xiao}, a pairing chosen after seeing the flags might match active sites by design. We show that a typical site's local pairing is stable when its observation is resampled. Then the activity statistic tests the actual constraints on the permutations.
+
+The starting test is Xiao's \cite[Prop.~2 and App.~B]{xiao}, built from the tailored-game theorem of Bowen, Chapman and Vidick \cite[Thm.~2.31]{bcv} and the subgroup tests of Bowen, Chapman, Lubotzky and Vidick \cite[Def.~7.1 and Thm.~7.3]{bclv}. Xiao uses it to show that no algorithm approximates quantum capacity within absolute error one when channel dimensions may vary \cite[Thm.~1]{xiao}. Here the input is two states, and even the sizes of those states can be held fixed. In this proof we develop an asymptotic version of Xiao's weak-signal argument, with the grid, simultaneous entropy tests and local resampling behind Figure~\ref{fig}. A second reduction uses Xiao's quantitative estimates directly to bound the precision needed for a finite decision.
+
+\begin{mainthm}[Finite questions in growing dimension]\label{C}
+Given a program, one can compute a finite list of pairs of rational real unit vectors on a common cube of computable side, and decide halting from any rational answers within absolute error one. The list is fixed before any answer arrives. Both vectors have full local ranks and lie outside the labelled products of links. The rates are finite and unbounded over the construction.
+\end{mainthm}
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}p{.26\linewidth}p{.31\linewidth}p{.36\linewidth}@{}}
+\toprule
+Restriction & Absolute error & How halting is recovered\\
+\midrule
+Fixed cube, near rate one & Any requested precision & Search for a positive minimum while simulating the program\\[3pt]
+Fixed cube, large rates & One, via small target scores & Same search with unequal weights on direct sums\\[3pt]
+Growing cube, large rates & One, via tensor powers & A finite net with a computable gap\\
+\bottomrule
+\end{tabular}
+\caption{What the reductions require. The fixed-dimension proofs give no advance bound on the number of questions.}\label{landscape}
+\end{table}
+
+\paragraph{What can still be computed.}
+Strict rational lower bounds can be enumerated on algebraic inputs. With a halting oracle, one procedure detects infinity and approximates every finite rate to any requested precision, uniformly over all algebraic pairs (Proposition~\ref{oracle}). Conversely, a uniform rate oracle decides halting. Xiao gives analogous oracle reductions for quantum capacity \cite[Cor.~9]{xiao}. We identify no particular pair with a noncomputable rate. No uniform procedure lists convergent certified upper bounds. This rules out taking successively better upper bounds from a list of monotones with uniformly computable values (Corollary~\ref{upper}).
+
+\paragraph{Related questions.}
+Bennett, Popescu, Rohrlich, Smolin and Thapliyal formulated the reversible generating set problem \cite[Sec.~III]{bprst}. Ac\'{\i}n, Vidal and Cirac showed that Bell pairs and GHZ states do not suffice in general \cite[pp.~1--4]{avc}. Gu, Wang and Qiu \cite[Thm.~1]{gwq} prove that no finite reversible list suffices for all pure three-qubit states. Our companion paper \cite[Thm.~A and Cor.~1.1]{currencies} gives a second proof, by fully additive monotones.
+
+Gu, Wang and Qiu show that $m$ pure tripartite resources of arbitrary finite local dimensions reversibly generate at most $m$ members of a one-parameter three-qubit family. At matching limiting rates, it suffices in each direction that the joint trace-distance error stay bounded away from one along a subsequence.
+
+In a \href{https://web.archive.org/web/20260606224230id_/http://fernandobrandao.org/mregs-cambridge.pdf\#page=20}{2009 Cambridge talk} (slide~20), Brand\~ao stated the three-qubit exclusion for one-way communication $A\to B\to C$. In their 2010 lecture slides, Brand\~ao and Plenio list a proof attributed to Brand\~ao that no finite set of three-qubit states forms a minimal reversible entanglement generating set.\footnote{F.\ G.\ S.\ L. Brand\~ao and M.\ B. Plenio, \href{https://web.archive.org/web/2015id_/https://fernandobrandao.org/newdirections2010.pdf\#page=27}{\emph{A reversible framework for entanglement and other resource theories}}, Enlight 2010, p.~27 of the archived PDF (Applications, item~3, ``(B.~10)''). We know of no published proof.}
+
+Additive monotones on three qubits span an infinite-dimensional space \cite[Cor.~7.1]{currencies}. Infinite dimension alone leaves computability open. Special targets can have explicit answers. Ishihara, Roga and Takeoka determine the GHZ distillation rate for networks of pure pairs \cite[Thm.~2 and (5)]{irt}.
+
+Strassen's asymptotic spectrum concerns tensor restriction \cite[Sec.~3]{strassen}. Christandl, Vrana and Zuiddam construct universal spectral points over the complex numbers \cite[Cor.~3.31]{cvz}. Christandl, Hoeberechts, Nieuwboer, Vrana and Zuiddam prove polynomial characterizations of fixed sublevels of asymptotic rank and decidability for each fixed threshold over computable fields \cite[Thms.~1.1--1.2]{chnvz}. Our results do not address asymptotic tensor rank. Jensen and Vrana study probabilistic LOCC extraction with a prescribed success exponent \cite[Thm.~2.16 and (32)--(33)]{jv}. For the vanishing-error question we use Vrana's pure-state duality \cite[Thms.~1.1 and 4.2]{vdual}.
+
+\paragraph{Reading guide.}
+Section~\ref{rates} sets the operational conventions. For the computability argument one can take the dichotomy of Section~\ref{states} as a black box and read Section~\ref{compute}. Section~\ref{grid} explains how to fix the dimension. Section~\ref{protocol} gives the protocol and Sections~\ref{pull}--\ref{local} prove the converse. Section~\ref{grow} and Appendices~\ref{real}--\ref{sep} give the finite-list proof using the same coding and projection arguments. Table~\ref{notation} compares the notation in the two reductions.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.21\linewidth}>{\raggedright\arraybackslash}p{.335\linewidth}>{\raggedright\arraybackslash}p{.385\linewidth}@{}}
+\toprule
+Quantity & Fixed dimension (\S\S\ref{grid}--\ref{compute}) & Growing dimension (\S\ref{grow}, Apps.~\ref{real}--\ref{sep})\\
+\midrule
+Program data & Grid side $L$, densities $L^{-1},L^{-2}$ & Alphabet $\cH$ and signal dimensions\\[3pt]
+Generators & $g$ in the fixed test & $d$ in the original test\\[3pt]
+Identifier bits & $k_0$ per vertex & $k$ per vertex, $N_{\rm pack}k$ per letter\\[3pt]
+Slots & $b=2g$ per site & $b=N_{\rm pack}d$ rows and as many columns\\[3pt]
+Rate comparison & $R(U_q,Z_z)$ in \eqref{constraints} & $r(q,z)=R(U_qP,Z_zP)$ in \eqref{gmin}\\[3pt]
+Nonhalting case & Positive minimum in \eqref{min} for all large $j$ & Minimum in \eqref{gmin} above a computable $\eta>0$\\
+\bottomrule
+\end{tabular}
+\caption{In both reductions $q$ is a law on structural symbols, $w_q$ is the induced record law and $z$ controls the entropy of a shared GHZ state.}\label{notation}
+\end{table}

@@ -1,0 +1,201 @@
+\section{Weak qubit probes recover a matching}\label{matching}
+Suppose \eqref{constraints} holds along $j\to\infty$. Write
+\[
+ u=\tau=\gamma^{12},\quad t=2^{-\lceil\gamma^{-12}\rceil},\quad
+ h_v=h_2(v),\qquad \zeta=\tau h_t\gamma^6,\quad N=bn .
+\]
+All asymptotic estimates below are along this sequence, with $j$ sufficiently large. Use Lemma~\ref{sim} separately at each $j$, choosing $n\to\infty$ so all finitely many normalized entropy errors needed below and the expected absolute symbol frequency errors are less than $\zeta^2$. Convergence in probability suffices by boundedness. No effective choice of $n$ is needed.
+
+\subsection{The joint experiment}
+In \eqref{vectors}, $A$ purifies the input to an isometry to $BC$ whose indices are $h$, the signs, the Bell index and the common GHZ bit. Orthogonality follows from the tag for distinct $h$ and the basis copies at $B$ otherwise. The input law is diagonal with $h\sim q$ and independent uniform remaining indices. Apply Lemma~\ref{sim} with this symbol resolution and target $Z_z$.
+
+In the inverse image of its vector, read the target reference signs $X=(X_i)_{i\le N}$ at $A$, the input signs $Y=(Y_i)_{i\le N}$ and the common input GHZ bits. Here $X,Y$ denote sign strings. Discard the Bell input for this experiment. Keep the symbol systems quantum. Within each sector of fixed identifier the ordinary observation $O_v=(f,s)$ at vertex $v$ has effects
+\begin{equation}\label{frame}
+ \ket{e_{fs}}\bra{e_{fs}},\qquad
+ (e_{fs})_h=M^{-1/2}\sqrt{w(f\mid h)}
+                    \exp(-2\pi\mathrm i s\ell(h)/M),
+\end{equation}
+where $w(f\mid h)$ is the flag marginal. Dephase between sectors, so the identifier may also be read. Let $F$ comprise all $O_v$ and the common bits. Given $F$, sample $J$ with fresh independent coins of probabilities $r_i$ in \eqref{flags}. Put $V_i=Y_i D_i$ with independent noise signs of mean $\gamma$, independent of the earlier data.
+
+For any measure-and-prepare channel on the reference signs, its output together with $C$ consists exactly of that preparation from $X$, classical $F,J$, and $Q_u(V_i)$ on $i\in J$, averaged over the hidden variables. Indeed tracing $B$ removes cross terms of identifiers, signs, common bits and copied records and tags. A symbol matrix unit $\ket h\bra{h'}$ within one sector contributes the scalar
+\[
+ \Prb(J\mid f)\,\frac{\sqrt{w(f\mid h)w(f\mid h')}}{M}
+           \exp(2\pi\mathrm i s(\ell(h)-\ell(h'))/M)
+\]
+times the same conditional signal density. This computation tensors on arbitrary inputs. In particular $s$ can retain interference within a sector. Summing over $s$ gives a diagonal flag effect.
+
+Dephase $B$ in its explicit sign, identifier, tag, record and common-bit registers. The entropy can only increase. The Bell wire costs at most $nJ_0$ and the remaining noise systems given the classical data cost at most $s_u\EE|J|$. Hence, writing $K$ for all identifiers,
+\begin{align*}
+ S(B^n)&\le H(F,J)+H(K,Y\mid F,J)+nJ_0+s_u\EE|J|,\\
+ H(F,J)&\le n(1+\log M+H(w_q))+o(n\zeta).
+\end{align*}
+The second line follows by subadditivity and concavity since the average record law is $O(\zeta^2)$ from $w_q$ by the diagonal effects and frequencies. Coupling two laws on $d$ points at variation $v$ bounds the entropy change by $h_2(v)+v\log d$. Likewise $\EE|J|/n=\mu+O(\zeta^2)$, also separately by orientation. Comparing with \eqref{cuts} gives
+\begin{equation}\label{defY}
+ H(K,Y\mid F)\ge nk_0+N-o(N\zeta).
+\end{equation}
+On the target the raw reference signs have entropy $b$ per site and mutual information with $C$ at most $bh_u$ since the records are independent of the signs and conditional signal entropy is nonnegative. Transfer the three entropies by Lemma~\ref{sim} and use that $F$ is readable at $C$. Thus
+\begin{equation}\label{defX}
+ N-H(X\mid F)\le Nh_u+o(N\zeta)=o(N\gamma^6).
+\end{equation}
+
+\subsection{Three tests and their calibration}
+Use the ordered high-low pairs $\mathcal P$ in the reference sites. Take as a list $\mathcal L$ either all single signs, the high signs alone, or the products $X_iX_k$ for $(i,k)\in\mathcal P$. Select each list member independently with probability $\tau$ and output the mask $\Omega$ together with $Q_t$ on the selected values, padding omissions by pure zeros. This is a product of site channels. With tensor products on selected indices implicit, put
+\begin{equation}\label{loss}
+ L_{\mathcal L}(r)=
+ \frac{\EE|\Omega|h_t-
+ S(Q_t(\mathcal L_\Omega)\mid F,J,\Omega,Q_u(V_J))}{\tau h_t}.
+\end{equation}
+The entropy is that of the averaged state. Its numerator is determined by the transferred entropies and the known mask entropy. With $\bar l=N^{-1}\EE\sum_i r_i$ and $D_*=(N/2)d_*$, we obtain
+\begin{align}
+ L_{\rm all}(r)&\ge N\gamma^2\bar l-o(N\gamma^4),\nonumber\\
+ L_{\rm high}(r)&\ge\gamma^2\EE\sum_{i\ {\rm high}}r_i-o(N\gamma^2),\label{three}\\
+ L_{\rm pairs}(r)&\ge\gamma^4 D_*-o(N\gamma^4).\nonumber
+\end{align}
+
+The calibration follows Xiao's bound for a matched pair \cite[Sec.~4.3, (11)]{xiao}. To see the precision in the first line, work on the target. There the physical and reference signs coincide, are fair and independent, and are independent of the paired records. For $k=1,2$ consider a probe of a product of $k$ signs with all required columns included. The joint matrix has blocks on $(0,z),(1,\bar z)$, with $p_z$ the product probabilities of $k$ copies of $(1-u,u)$ and $\bar z$ the complement. Their diagonals are $a=(1-t)p_z$, $b'=t p_{\bar z}$ and their off-diagonals $\gamma^k\sqrt{ab'}$, by sign averaging. In natural units the entropy deficit relative to the diagonal has derivative in the squared off-diagonal modulus equal to $\ln(\lambda_+/\lambda_-)/(\lambda_+-\lambda_-)$ for the two eigenvalues. At fixed trace this increases by the positive series for $\operatorname{artanh}(x)/x$. Since $a>b'$ eventually, the tangent at zero bounds the total deficit below by
+\[
+ \gamma^{2k}t\sum_z p_{\bar z}\ln\frac{(1-t)p_z}{t p_{\bar z}}
+ \ \ge\ \gamma^{2k}t\big(\ln(1/t)-k\ln(1/u)-2t\big).
+\]
+As $h_t\ln2\le t(\ln(1/t)+1)$ the relative loss is $O(j\gamma^{12})=o(\gamma^2)$. Within each list the blocks involve disjoint signs, so deficits add conditional on records. Other terms are nonnegative. Use \eqref{joint}, the matched marginal means and the $O(n\zeta^2)$ entropy errors divided by $\tau h_t$ to~obtain~\eqref{three}.
+
+\subsection{From quantum entropy to classical prediction}
+We adapt Xiao's interpolation and linear prediction method \cite[Secs.~4--6 and 7.1]{xiao}. As in Xiao's argument, we need fourth-order accuracy, here for products of signs.
+
+\begin{lem}[A common observation mask]\label{mask}
+Let $W$ select entire probe pairs independently with probability $2\tau$, independently of the experiment, and let $\mathcal P_{\rm obs}=(F,W,X_W)$ include both signs of each selected pair. For each of the three lists and any column probabilities in $[0,1]$ determined by $F$, using fresh independent coins,
+\[
+ L_{\mathcal L}(r)\le\sum_{l\in\mathcal L}\EE\big(\EE[l(X)\mid \mathcal P_{\rm obs},J,V_J]\big)^2,
+ \qquad \delta_X:=1-H(X\mid \mathcal P_{\rm obs})/N=o(\gamma^6).
+\]
+\end{lem}
+\begin{proof}
+With $\lambda=\ln2$, write
+\[
+ d(a)=1-h_2((1-a)/2)=\lambda^{-1}\sum_{k\ge1}
+                       \frac{a^{2k}}{2k(2k-1)} .
+\]
+For a sign with mean $z$, diagonalization gives the entropy deficit of the averaged $Q_t$ from $h_t$ as
+$d(\sqrt{(1-2t)^2+4t(1-t)z^2})-d(1-2t)$.
+This is convex in $z^2$, hence at most its endpoint chord $h_t z^2$.
+
+Use the entropy chain rule on selected probes, revealing earlier raw signs and the noisy column signs instead of their preparations by data processing. Condition on the current selection. The other coins are unchanged, and future selections carry no information about the data. In each pair the event of at least one earlier selection has probability at most $2\tau$, independently between pairs. For this term, couple each such event inside $W$ by a uniform coin, then sample the earlier pattern given the events independently of the data. Only the law of $W$ must be common to all terms. Conditioning on both signs in every covered pair only increases the mean square of the prediction. The current pair itself may be covered, making this prediction exact. This costs at most $2\tau$ per sign and is already included in $N\delta_X\le N-H(X\mid F)+2N\tau$. Summing and dividing by $\tau h_t$ proves the claim.
+\end{proof}
+
+Write $m_i=\EE[X_i\mid \mathcal P_{\rm obs},J,V_J]$, $m_{ik}=\EE[X_i X_k\mid \mathcal P_{\rm obs},J,V_J]$, $c=d(\gamma)$. By subadditivity and the noise entropy after further conditioning on $Y$,
+\begin{align}
+ \sum_i\EE d(m_i)&\le N-H(X\mid \mathcal P_{\rm obs},J,V_J)\le N\delta_X+c\EE|J|,\nonumber\\
+ \sum_i\EE(m_i^2+m_i^4/6)&\le2\lambda(N\delta_X+c\EE|J|),\qquad
+ 2\lambda c=\gamma^2+\gamma^4/6+O(\gamma^6).\label{budget}
+\end{align}
+
+To pass to uniform inclusion densities, replace $L_{\rm all}$ by the joint deficit
+\[
+ \widetilde L(r)=\frac{\EE(|\Omega|h_t+|J|h_u)-
+ S(Q_t(X_\Omega),Q_u(V_J)\mid F,J,\Omega)}{\tau h_t}.
+\]
+The added term is nonnegative and $o(N\gamma^6)$ uniformly. Indeed the column deficit before division equals relative entropy to the product of its diagonals, since every sign has the same diagonal. Uniform independent raw signs produce precisely that product. Data processing bounds the deficit by $N-H(Y\mid F)$, so \eqref{defY} applies even for different masks determined probabilistically by $F$.
+
+By strong subadditivity negative joint entropy is supermodular in the column set for fixed $F,\Omega$. Its independent-inclusion average has nonnegative mixed second partials and zero pure second partials. Thus $\widetilde L$ is convex along segments between coordinatewise comparable probability vectors. By Lemma~\ref{mask} and \eqref{budget}, for some fixed $C_1$ the residual $\gamma^2\EE|J|+C_1N\gamma^4-\widetilde L(r)$ is nonnegative everywhere and concave on those segments. At the actual $r$ it is $O(N\gamma^4)$ by \eqref{three}. Write $r$ as a mixture with weight $1/8$ on the constant $1/8$ and the rest on a vector in $[15/56,47/56]^N$. Then express $1/8$ with weight $1/8$ on any constant $q\in[0,1]$ and remaining weight on $(1-q)/7$. Each interpolation costs at most a factor eight in the residual. Applying the same bounds to a uniform density-$q$ mask $T$ gives, uniformly,
+\begin{equation}\label{uniform}
+       N^{-1}\sum_i\EE\big(\EE[X_i\mid \mathcal P_{\rm obs},T,V_T]\big)^2
+                    =q\gamma^2+O(\gamma^4).
+\end{equation}
+\subsection{Extracting a signed bijection}
+Read an independent density $s$ of $X$ on $S$ and density $q$ of $V$ on $T$, retaining $Z=(\mathcal P_{\rm obs},S,T,X_S,V_T)$. Define
+\begin{align*}
+ G(s,q)&=s+q-N^{-1}H(X_S,V_T\mid \mathcal P_{\rm obs},S,T),\\
+ M(s,q)&=N^{-1}\sum_i\EE\big(\EE[X_i\mid \mathcal P_{\rm obs},S,T,X_{S\setminus i},V_T]\big)^2 .
+\end{align*}
+Here $q$ is just a mask density. Both functions are polynomials. Taking inclusion differences, $G_s$ is the average conditional bit deficit with the tested bit omitted. The second derivative is $1/N$ times the sum over distinct ordered pairs of their conditional mutual informations with both omitted. The formulas for $q$ are the same with columns. Thus $G$ is separately convex. We have $G(0,q)=o(\gamma^6)$ by \eqref{defY} and the cost $2N\tau$ of $W$, and $G(1,q)\le\delta_X+qc$ by noise. The tangent at zero in $s$ has slope at least $M(0,q)/(2\lambda)$. Comparing with the secant using \eqref{uniform} gives
+\begin{equation}\label{curve}
+ G(s,q)=sqc+O(\gamma^4),\qquad
+ M(s,q)=q\gamma^2+O(\gamma^4)\quad(s\le1/2).
+\end{equation}
+The first estimate holds on the whole square. For the second use monotonicity of squared prediction and $M\le2\lambda G_s\le2\lambda(G(1,q)-G(s,q))/(1-s)$.
+
+\begin{lem}[Covariance from a mask derivative]\label{cov}
+At fixed densities let $A,B$ be the conditional covariance matrices of $X_{S^c},Y_{T^c}$ given $Z$ and $\Lambda$ their cross covariance. Pad the read coordinates (rows in $S$, columns in $T$) by zero. With $M_q(s,q)=\partial M(s,q)/\partial q$,
+\[
+ \frac1N\EE\sum_{i\notin S,j\notin T}
+ \frac{\Lambda_{ij}^2}{1-\gamma^2\EE[Y_j\mid Z]^2}
+              =\frac{(1-s)(1-q)}{\gamma^2}M_q(s,q).
+\]
+For independent uniform $s,q$ on $[\rho,2\rho]$, $\rho=\gamma^{1/8}$, the resulting record satisfies
+\[
+ \frac{\EE\norm{\off A}_{\rm F}^2}{N}=O(\gamma^4/\rho^2),\quad
+ \frac{\EE\norm B_{\rm F}^2}{N}=O(1+\rho^{-2}),\quad
+ \frac{\EE\norm \Lambda_{\rm F}^2}{N}\ge1-o(1).
+\]
+\end{lem}
+\begin{proof}
+Adding a binary observation increases the mean square prediction by the expected squared conditional covariance divided by its conditional variance, since regression on one bit is affine. The derivative in $q$ sums such increments with $j$ omitted. The $i$th predictor already omits $i$, so its law depends on $S\setminus i$ alone. Restriction to $i\notin S$ and $j\notin T$ therefore multiplies the sum by exactly $(1-s)(1-q)$. Unread noise multiplies the covariance by $\gamma$ and gives variance $1-\gamma^2\EE[Y_j\mid Z]^2$. This proves the identity. Integrating the nonnegative derivative in $q$ using \eqref{curve} at both ends, denominators at least $1-\gamma^2$ and $1-s,1-q\ge1-2\rho$ gives relative loss $O(\rho+\gamma^2/\rho)$.
+
+For each second derivative of $G$ the interval average is $O(\gamma^4/\rho^2)$ by bounding endpoint slopes by secants of length $\rho$ and using \eqref{curve}. Pinsker's inequality bounds covariance squared of two signs by $2\lambda$ times mutual information. Restricting to unread pairs multiplies terms by probabilities at most one. Distinct unread noisy column covariances equal $\gamma^2$ times the raw covariances, so divide their squared bound by $\gamma^4$. The diagonal costs at most $N$. The densities can be forgotten since the conditional laws given the masks do not depend on them.
+\end{proof}
+
+\begin{lem}[Prediction by distinct signs]\label{bij}
+There is a signed bijection $(\pi_Z,\sigma)$ from reference to physical slots determined by $Z$, with $\EE\#\{i:X_i\ne\sigma_iY_{\pi_Z(i)}\}=o(N)$. Except for $o(N)$ expected positions it can be marked as matching unread rows to unread columns. The conditional entropy deficits of both strings given $Z$ are $o(N)$.
+\end{lem}
+\begin{proof}
+The entropy claim follows from \eqref{defY}--\eqref{defX} since masks are independent and their contents cost $O(N(\rho+\tau))$ bits. In particular $\rho$ tends to zero while dominating the initial normalized deficits. Project $A,B$ onto eigenvalues at most $1+\rho,\gamma^{-1/2}$ respectively, with projections $P_A,P_B$. Put $\Lambda'=P_A \Lambda P_B$. Positivity of the block covariance gives $\Lambda=A^{1/2}JB^{1/2}$ for a contraction $J$ (invert on supports). Hence
+\[
+ \norm{\Lambda'}_{\rm op}^2\le(1+\rho)\gamma^{-1/2},\qquad
+             \EE\norm{\Lambda'}_{\rm F}^2\ge N-o(N).
+\]
+For the latter, the Frobenius norm of discarded $A$ is at most $(1+1/\rho)\norm{\off A}_{\rm F}$ since the diagonal is at most identity and $z\le(1+1/\rho)(z-1)$ for $z>1+\rho$. Indeed on each such unit eigenvector the off-diagonal part has norm at least $z-1$. Trace Cauchy--Schwarz bounds $\norm{(I-P_A)\Lambda}_{\rm F}^2$ by that discarded norm times $\norm B_{\rm F}$. Cauchy--Schwarz in expectation and Lemma~\ref{cov} give loss $O(N\gamma^2/\rho^3)$. For the other projection the loss is at most $(1+\rho)\gamma^{1/2}\EE\norm B_{\rm F}^2=o(N)$.
+
+Use centered $X$ to predict the raw unread $Y$ by $(\Lambda')^t(X-\EE[X\mid Z])$. The conditional cross term is $\norm{\Lambda'}_{\rm F}^2$ and the predictor second moment at most $(1+\rho)\norm{\Lambda'}_{\rm F}^2$. Total expected squared error is $o(N)$. Given $Z$, couple the unread $X$ sequentially to independent fair $X^*$ by maximal coupling of each next conditional sign with a fresh fair bit. Preserve all other variables by conditional sampling. The expected deficit of the unread string relative to its length is at most $N(\delta_X+2\rho c)$, since read rows disappear from the length and each noisy observation costs at most $c$. The chain rule and Cauchy--Schwarz on biases bound expected Hamming cost by $O(N\sqrt{\delta_X+2\rho c})$. Subadditivity bounds the sum of squared conditional means on unread indices in expectation by $O(N(\delta_X+2\rho c))$. Multiplying these costs by the squared operator norm still gives $o(N)$, so $(\Lambda')^t X^*$ has total squared error $o(N)$.
+
+For an unread column use its best linear predictor without constant $f=\sum_i b_iX_i^*$ given $Z$, with $b_i=\EE[Y_jX_i^*\mid Z]$. Its error $1-\sum b_i^2$ vanishes on average. For small error the fourth moment tends to one by Cauchy--Schwarz on $(f-Y_j)(f^3+f^2Y_j+f+Y_j)$, since expansion gives sixth moment at most $15(\sum b_i^2)^3$. But
+\[
+           \EE[f^4\mid Z]=3(\sum b_i^2)^2-2\sum b_i^4 .
+\]
+Thus $\max_i|b_i|\to1$ outside a vanishing fraction, by Markov's inequality. Assign each such column to its best signed row, breaking ties in a fixed order. Let $I_Z$ be the occupied rows and $U_Z$ the unassigned columns. Let $D_{\rm err}$ indicate failed predictions, with zeros on $U_Z$. Then $\EE|U_Z|=o(N)$ and the expected Hamming weight $\EE|D_{\rm err}|$ is $o(N)$. Given $Z$, the signs $X^*_{I_Z}$, the values $Y_{U_Z}$ and $D_{\rm err}$ determine $Y$. Hence
+\[
+ N-o(N)\le H(Y\mid Z)
+ \le \EE|I_Z|+\EE|U_Z|+N h_2(\EE|D_{\rm err}|/N)
+ =\EE|I_Z|+o(N)
+\]
+by subadditivity and concavity. Thus $\EE|I_Z|=N-o(N)$. Keep one column per occupied row. Replacing $X^*$ by $X$ now loses only $o(N)$ further agreements by distinctness of retained rows. Complete arbitrarily. All choices of predictor and retained indices can be fixed as functions of $Z$ and the law.
+\end{proof}
+
+\subsection{Using the fourth-order term}
+\begin{lem}[Orientation and joint inclusion]\label{fourth}
+For the preceding bijection the expected number of mismatched orientations is $o(N)$ and
+\[
+       \EE\sum_{(i,k)\in\mathcal P} r_{\pi_Z(i)}r_{\pi_Z(k)}
+                           \ge D_*-o(N).
+\]
+\end{lem}
+\begin{proof}
+Write $b_i=\one_{\{\pi_Z(i)\in J\}}$ on retained rows and zero elsewhere. Enlarge the conditioning of $m_i$ by $S,T,X_{S\setminus i},V_T$, getting $m'_i$. Its squared means sum in expectation to at most
+\[
+          2\lambda N(\delta_X+c(\bar l+2\rho))/(1-2\rho).
+\]
+Indeed for row density $s$ use the same convex entropy deficit as in \eqref{curve} with columns $J\cup T$ and their masks known. At one it is at most $\delta_X+c(\bar l+2\rho)$, also for $J$ depending on $F$, by fresh coins and noise. Bound the derivative by the secant to one. By \eqref{three}, Lemma~\ref{mask} and \eqref{budget} the original squared sum is $N\gamma^2(\bar l+o(1))$. Conditional expectation orthogonality gives $\sum_i\EE(m'_i-m_i)^2=o(N\gamma^2)$.
+
+The richer predictor knows $W_i'=b_i\sigma_i V_{\pi_Z(i)}$ since this is zero on read rows and otherwise all of $Z$ is available. The noises at retained destinations are unread. Hence
+\[
+ \sum_i\EE m'_iW'_i=\sum_i\EE X_iW'_i=N\gamma(\bar l+o(1)),
+ \qquad \sum_i\EE(W'_i)^2=N(\bar l+o(1)).
+\]
+Expand the squared distance from $\gamma W'$ and use Cauchy--Schwarz to obtain
+\begin{equation}\label{squared}
+                 \sum_i\EE|m_i^2-\gamma^2 b_i|=o(N\gamma^2).
+\end{equation}
+The high-only test forces $o(N)$ high-to-low trades since each costs at least $1/4$ from the maximum inclusion sum. The inverse trades are equally numerous.
+
+The all-sign bound in \eqref{three} has error $o(N\gamma^4)$. Thus \eqref{budget} gives $\sum_i\EE m_i^4\le N\gamma^4(\bar l+o(1))$. Expanding about $\gamma^2 b_i$ using \eqref{squared} yields
+\[
+ \sum_i\EE(m_i^2-\gamma^2 b_i)^2=o(N\gamma^4),\qquad
+ \sum_i\EE m_i^4=N\gamma^4(\bar l+o(1)).
+\]
+The first two terms of the deficit series therefore exhaust \eqref{budget} to $o(N\gamma^4)$. By subadditivity across the disjoint pairs, the sum of their conditional mutual informations given $\mathcal P_{\rm obs},J,V_J$ is at most the joint deficit minus the individual deficits, hence $o(N\gamma^4)$. Pinsker gives $\sum_{\mathcal P}\EE(m_{ik}-m_i m_k)^2=o(N\gamma^4)$. Cauchy--Schwarz and the squared estimate now give
+\[
+ \sum_{\mathcal P}\EE m_{ik}^2
+ =\gamma^4\sum_{\mathcal P}\EE b_i b_k+o(N\gamma^4)
+ =\gamma^4\sum_{\mathcal P}\EE r_{\pi_Z(i)}r_{\pi_Z(k)}+o(N\gamma^4).
+\]
+The last step uses fresh independent inclusions given $F$ and drops a vanishing fraction of unretained pairs. Apply the product test and Lemma~\ref{mask}.
+\end{proof}

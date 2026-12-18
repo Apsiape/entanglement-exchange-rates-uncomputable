@@ -1,0 +1,70 @@
+\section{One state for several entropy tests}\label{pull}
+Suppose the $BC$ marginal of a pure source $U$ is $V\rho V^*$ for an isometry $V:\mathcal D\to BC$. Fix orthogonal projections $P_h$ resolving the identity of $\mathcal D$ and put $q_h=\tr\rho P_h$. All spaces here are finite and fixed as the copy count grows. The singular-value cutoff below is the branch estimate of Gu, Wang and Qiu \cite[proof of Thm.~S1, (S318)--(S320)]{gwq}, applied here at the two cuts $B$ and $C$.
+
+\begin{lem}[Simultaneous pullback]\label{sim}
+If $R(U,Y)\ge1$ and $S_i(U)=S_i(Y)$ for $i=B,C$, there are unit vectors on $A_Y^{\otimes n}\otimes(B_U C_U)^{\otimes n}$, supported in the image of $V^{\otimes n}$ on the last two systems, with the following properties along $n\to\infty$.
+\begin{enumerate}
+\item On the inverse image, measuring $P_h$ gives empirical frequencies converging in probability to $q_h$.
+\item For any fixed channel on $A_Y$ with output $R'$, applied separately to the $n$ registers, each entropy on $R',B,C,R'C,R'B$ (all copies) divided by $n$ tends to the corresponding entropy for that channel on $Y$.
+\end{enumerate}
+The vectors are common to all these tests.
+\end{lem}
+
+\begin{proof}
+Take $x=U^{\otimes n}$, $y=Y^{\otimes m}$ with $m\le n$, $m/n\to1$, and target-projector expectation tending to one. Such a sequence follows by diagonalization and discards. Use product Kraus operators $A_j\otimes B_j\otimes C_j$ with sum of adjoint products identity. Indeed refining transcripts and discards gives this form, and limits remain in the separable Choi cone by compactness of the convex hull of its normalized product generators.
+
+\paragraph{A backward contraction.}
+Put $\theta=n^{-1/4}$ and let $\mathcal W$ be the image under $V^{\otimes n}$ of the sum of label subspaces with each empirical frequency within $\theta$ of $q_h$. Project $x$ on $BC$ to this space, obtaining $x_0$ at distance $o(1)$ by concentration. For $i=B,C$ take input typical projectors $T_i$ of mass $1-o(1)$ and rank at most $2^{n(S_i(U)+\theta)}$. Restrict the corresponding Kraus maps on the right to $T_i$, then delete on the left their largest
+\[
+       r_i=\lfloor 2^{m(S_i(Y)-\theta)}\rfloor
+\]
+singular directions, deleting the entire map if necessary. Write $\widehat B_j,\widehat C_j$ for the results and $b_j,c_j$ for their operator norms. Any projector of rank at most $r_i$ has $o(1)$ mass on the target marginal, uniformly. Split its eigenvalues at $2^{-mS_i(Y)+m\theta/2}$ and use concentration of the sum of the spectral surprisals on the positive support. The eigenvalues above the threshold have vanishing total mass, and the rest contribute at most $2^{-m\theta/2}$ on the projector. Hence
+\[
+  \sum_j |\langle y|(A_j\otimes\widehat B_j\otimes\widehat C_j)x_0\rangle|^2
+                  \ge 1-o(1).
+\]
+Indeed the input changes cost $o(1)$ in the Euclidean norm of the branch amplitudes by the isometric Kraus column. Each left deletion tests a target component of uniformly vanishing norm against branches with total squared norm at most one.
+
+Set $a_j=\norm{(A_j\otimes I)x_0}$. The squared truncated norm satisfies $b_j^2\le\norm{B_j T_B}_{\rm F}^2/(1+r_B)$ and likewise at $C$, where $\mathrm F$ denotes Frobenius norm. Trace completeness against the subnormalized $A$ marginal of $x_0$ and $T_B\otimes T_C$. This gives
+\begin{equation}\label{trace}
+ \sum_j a_j^2 b_j^2 c_j^2\le
+ \frac{\rank T_B\,\rank T_C}{(1+r_B)(1+r_C)}
+ \le 2^{n[S_B(U)+S_C(U)]-m[S_B(Y)+S_C(Y)]+o(n)} .
+\end{equation}
+Both balances enter here. For some nonzero term the absolute amplitude divided by $a_j b_j c_j$ is at least $2^{-o(n)}$. The normalized forward vector before the remote maps has $BC$ support in $\mathcal W$. Consequently
+\begin{equation}\label{back}
+ w=(I\otimes\widehat B_j^*/b_j\otimes\widehat C_j^*/c_j)y,\qquad
+ \norm w\le1,\qquad \norm{\Pi_{\mathcal W}w}\ge 2^{-o(n)} .
+\end{equation}
+
+\paragraph{Imposing the image and frequencies.}
+Put $\Pi=VV^*$ and
+\[
+ Z=\sum_h\left(n^{-1}\sum_i (VP_hV^*)^{(i)}-q_h I\right)^2,\qquad M'=1+\#\{h\}.
+\]
+This operator commutes with $\Pi^{\otimes n}$, is bounded by $M'$ and is $o(1)$ on $\mathcal W$. Choose $k=o(n)$ with $1+|\log\norm{\Pi_{\mathcal W}w}|=o(k)$. Apply
+\begin{equation}\label{filter}
+            \Pi^{\otimes n}(1-Z/(2M'))^k
+\end{equation}
+to $w$ and normalize. Its pre-normalization norm is at least $2^{-o(k)}$, whereas components at $Z\ge\eps$ are suppressed exponentially in $k$ for every fixed $\eps>0$. This proves the frequency assertion. Pad the missing $n-m$ reference slots with fixed pure states.
+
+Following Beigi and Tomamichel \cite[p.~3 and Lemma~3]{bt}, we approximate $\Pi^{\otimes n}$ by a low-degree polynomial in $N_\perp=\sum_i(I-\Pi)^{(i)}$. For later quantitative use we give the polynomial \eqref{cheb} explicitly. For $a\to\infty$, $m_0=\lceil a\rceil+1<n$, use the Chebyshev polynomials $T_d$ and
+\begin{equation}\label{cheb}
+ Q(x)=\prod_{l=1}^{m_0}(1-x/l)
+ \prod_{\substack{z=2^j m_0<n\\ j\ge0}}
+ \frac{T_{\lceil5m_0\sqrt{n/z}\rceil}((n+z-2x)/(n-z))}
+      {T_{\lceil5m_0\sqrt{n/z}\rceil}((n+z)/(n-z))}.
+\end{equation}
+The value at zero is one, with zeros at $1,\dots,m_0$. At subsequent integers $x\le n$ the first product has modulus $\binom{x-1}{m_0}\le(\euler x/m_0)^{m_0}$. Each remaining factor has modulus at most one, and at most $2\exp(-10m_0)$ for $z\le x$, by the cosine formulas and $\operatorname{arcosh}((1+t)/(1-t))\ge2\sqrt t$. There are at least $\lceil\log(x/m_0)\rceil$ such factors. Together the bounds give error at most $\exp(-a)$ on the integer spectrum. The degree is at most $m_0+20\sqrt{nm_0}+O(\log n)$ by geometric summation. Take $a=o(n)$ large enough that this error is little-oh of the norm before normalization.
+
+Replacing $\Pi^{\otimes n}$ by $Q(N_\perp)$ changes the normalized vector by $o(1)$. The approximate filter has norm at most one and degree $d=o(n)$ in sums of one-site operators. Expand in tensor products of orthogonal unitary bases on $B,C$ containing identity, for example shifts and phases. Normalized trace gives coefficients of modulus at most one. Each monomial meets at most $d$ sites, so at most
+\begin{equation}\label{count}
+             \sum_{l\le d}\binom nl(\dim BC)^{2l}=2^{o(n)}
+\end{equation}
+terms occur. Each is a product contraction across every cut keeping $B$ whole and $C$ whole.
+
+\paragraph{A comparison for each cut.}
+Dilate the chosen reference channel isometrically with its environment. This commutes with the backward maps and filter. Across a chosen cut of the dilated product target let the single-copy entropy be $s$. Truncate the squared Schmidt coefficients to $[2^{-m(s+\eps)},2^{-m(s-\eps)}]$. The norm lost is exponentially small by concentration for fixed $\eps>0$. The backward contractions increase neither rank nor largest Schmidt coefficient, by matrix reshaping. The sum in \eqref{count} increases each bound by at most $2^{o(n)}$, by rank subadditivity and the operator norm triangle inequality. Normalizing costs at most another $2^{o(n)}$, so the exponential error still vanishes. The normalized comparison has entropy between $m(s-\eps)-o(n)$ and $m(s+\eps)+o(n)$ by the largest squared coefficient and rank. It is $o(1)$ in norm from the dilation of the same exact filtered vector.
+
+For trace distance $\eta$ in dimension $d'$ an entropy difference is bounded by $\eta\log d'+(1+\eta)h_2(\eta/(1+\eta))$, by adding opposite Jordan parts to get a common mixture and using the binary mixing bound. Thus the entropy error is $o(n)$ here. The padded references contribute at most $o(n)$. Let $\eps$ decrease to zero. Only the comparison truncation depended on the cut.
+\end{proof}

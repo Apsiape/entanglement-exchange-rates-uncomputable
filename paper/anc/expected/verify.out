@@ -1,0 +1,10 @@
+Local rule: 952 clauses, 113 Boolean rows, 64 control cases
+Ports: 374 words, 658 prefix extensions
+Rejected broken transition: tick (1, 1, 0, 1)
+Counter, mask, word, signal and real-design examples (2x2, 2x3) passed.
+vectors matched
+entropies matched
+enumerate_checks matched
+formula_checks matched
+Both transcript pairs agree.
+All checks passed.

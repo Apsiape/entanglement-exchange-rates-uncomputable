@@ -1,0 +1,81 @@
+\section{Testing a graph chosen from the observations}\label{local}
+Xiao \cite[Secs.~7.1--7.3, especially Lemma~8]{xiao} resamples the public flags and applies the entropy chain rule in a random order to control adaptive choices of edges. Here the observations can have zeros and the symbol measurement can disturb them. Pair the two physical images of every reference pair. This is a graph of degree bounded by $b$ on $n$ vertices with named slots, allowing loops and multiple edges. The graph depends on $Z$.
+
+All data of $Z$ other than the $O_v$ can be generated before the vertex measurements. We have $H(X\mid Z),H(Y\mid Z)\ge N-o(n)$, and $H(K\mid Z)\ge nk_0-o(n)$ by \eqref{defY} and the cost of the reads. Here $b$ is fixed. The following uniform positivity is crucial. Conditional on outside observations and even on the raw signs and auxiliary classical data, each of at least $98\%$ of the alphabet entries for $O_v$ has probability at least a fixed $c_0>0$. Indeed for a pure vector in one identifier sector and each flag pattern, \eqref{frame} evaluates a nonzero polynomial of degree below $|\cH|$ on $M$ roots of unity. Fewer than $1\%$ vanish. Mixtures have no more zeros. The relevant order statistic is continuous and has positive minimum on the compact state space. Conditioning produces another density matrix on this same space. This is where the fixed alphabet and the redundant tag are used.
+
+\subsection{Stability after one update}
+Write $Z_{-v}$ for the record excluding just $O_v$. In $Z^{(v)}$ resample $O_v$ independently given $Z_{-v}$, without conditioning on unread signs or identifiers. The law is stationary.
+
+\begin{lem}[A choice at a missing vertex]\label{missing}
+Choose a physical slot $j_v$ for each $v$ as a function of $Z_{-v}$. Suppose that for the actual $Z$ one can delete $o(n)$ indices in expectation to leave bounded multiplicity, with deletions allowed to depend on $Z$. Then the signed inverse images of $j_v$ agree with functions of $Z_{-v}$ up to $o(n)$ expected exceptions. The forward version holds for chosen reference slots.
+\end{lem}
+\begin{proof}
+First, in a sign string with conditional entropy deficit $\Delta=o(n)$ given $Z$, let arrows specified by $Z$ and independent coins predict one sign from a different sign up to a prescribed sign change. Suppose source multiplicity is bounded by $B_0$. For expected count $m>0$ and expected disagreements $e$,
+\begin{equation}\label{arrows}
+                 m(1-h_2(e/m))\le 2B_0\Delta .
+\end{equation}
+Split into $B_0$ lists with distinct sources. Expand conditional entropy in a uniform random order. With probability $1/2$ the destination is earlier, in which case the source costs at most the entropy of its error bit. Bound other terms by one and average by concavity. This proves \eqref{arrows}. Opposite signs on the same index always disagree and can be counted separately.
+
+Propose an inverse image by inserting an independent uniformly sampled alphabet entry for $O_v$ (extend the rule arbitrarily off support). Actual inverse images predict $Y_{j_v}$ with $o(n)$ expected errors in total, by Lemma~\ref{bij} and the deletion hypothesis. On any sublist selected separately using $Z_{-v}$ the uniform proposals have expected error at most $0.02$ times its expected size plus $o(n)$. Condition also on the raw signs. The exceptional entries cost at most $0.02$ and on the others the uniform error is at most $1/c_0$ times the actual conditional error. The tested slot and sublist membership stay fixed in this comparison.
+
+On the sublist where no signed proposal has uniform mass at least $3/4$, at least a quarter of the proposals in expectation differ from the actual signed choices. The expected disagreement count between the two predictions is at most $0.02$ times the expected sublist size plus $o(n)$. If the sublist had linear expected size on a subsequence, discard the allowed $o(n)$ exceptions and the always-wrong opposite signs. This would leave linearly many arrows on $X$ with disagreement fraction bounded strictly below $1/2$, contrary to \eqref{arrows}. On the remaining indices the dominant proposal has conditional mass at least $c_0$ even given the signs, since at least one of its entries has that mass. It therefore predicts $Y_{j_v}$ with $o(n)$ total expected errors. Comparing with the actual choice by \eqref{arrows} again proves agreement except for $o(n)$ indices in expectation. For the forward assertion interchange $X,Y$.
+\end{proof}
+
+\begin{lem}[Named walks]\label{walk}
+For each fixed radius $R$, the expected number of vertices $v$ whose radius-$R$ slot neighbourhood, including actual vertex names, differs between $Z$ and $Z^{(v)}$ is $o(n)$.
+\end{lem}
+\begin{proof}
+Follow a fixed walk specification from each $v$, naming the local slot at each step. Inductively let $\phi_t(Z_{-v})$ predict the current physical slot with $o(n)$ expected mistakes, starting at a prescribed slot of $v$. The actual current slots have bounded multiplicity since the degree and walk length are bounded. Deleting the indices of mistakes, which may depend on the full $Z$, gives that bound for the predictions too. Apply Lemma~\ref{missing} to the predicted slots, take the reference partner of the predicted inverse, and apply the forward assertion. At the latter application the same deletion argument works because inverse and partner are bijections. The next slot is chosen at the vertex of this predicted physical image using the prescribed local number. It is a function of $Z_{-v}$ alone. This proves the induction, keeping the deletion decisions out of the predictors. There are boundedly many specifications. Both conditional samples agree with the same predictions except for $o(n)$ total expected errors by stationarity.
+\end{proof}
+
+\subsection{Changing a bounded set of measurements}
+For an event $E$ of the record and a \emph{fixed} bounded set $W$ of vertices put $e_W=\Prb(E\mid Z_{-W})$. Then
+\begin{equation}\label{sweep}
+ \EE|\one_E-e_W|\le 2c_0^{-|W|}\sum_{v\in W}
+       \Prb(\one_E(Z)\ne\one_E(Z^{(v)})).
+\end{equation}
+Given the outside start two independent samples and update through $W$ in a coupled sweep. At each step maximal coupling succeeds with probability at least $c_0$ by the overlap of the two large sets of entries. Starting from any two configurations in support, coalescence throughout the sweep has probability at least $c_0^{|W|}$. If the initial event values differ, this success forces a change in at least one chain. Each chain is stationary and initial disagreement averages to the left side of \eqref{sweep}. A union bound proves the inequality.
+
+Apply it to each possible edge event $E_{ab}$ with its endpoint set, writing $e_{ab}$ for the conditional probability. Summed over all unordered slot pairs the left sides are $o(n)$ since an update at $v$ changes only boundedly many incident indicators and Lemma~\ref{walk} applies. Also apply it to each possible specified named neighbourhood $\omega$ at each root through radius $R$, including the partners of slots strictly inside that radius. Take $W$ to be its specified vertices, with event $E_\omega$ and weight $e_\omega$. Again the sum is $o(n)$. For an update at $v$ only roots within $R$ of $v$ in either graph can contribute, with at most two changed indicators per root. All vanish if the radius-$(2R+2)$ neighbourhood of $v$ is unchanged. This summation allows use of \eqref{sweep} without conditioning on an adaptively chosen set.
+
+\begin{lem}[From activity to equality]\label{equal}
+For each potential edge measure the symbols in the basis at its endpoints and observe normally elsewhere. Use $e_{ab}$ conditioned on observations outside those endpoints and on the unchanged auxiliary data. Then
+\[
+      \sum_{a<b}\EE e_{ab}\one_{\{\text{tables at }a,b\text{ differ}\}}=o(n).
+\]
+\end{lem}
+\begin{proof}
+Here $b_a=c_a+\nu/2$ denotes the baseline of slot $a$ from Section~\ref{states}. Replace the edge indicators by their weights and sum out the endpoint Fourier outcomes. This gives diagonal effects with conditionally independent flags even for two slots on one vertex. Hence
+\[
+ \EE\sum_{a<b}\one_{E_{ab}}r_ar_b
+ =\sum_{a<b}\EE e_{ab}(b_a+d_0u_a)(b_b+d_0u_b)+o(n).
+\]
+For uniformly bounded $l_a$ depending only on the basis symbol at the vertex of $a$,
+\[
+ \sum_{a<b}\EE e_{ab}(l_a+l_b)=\sum_a\EE l_a+o(n).
+\]
+Indeed $\sum_{b\ne a}e_{ab}$ ignores the vertex of $a$ and its expected absolute deviation from one sums to $o(n)$ by the edge approximation. Multiply by the conditional expectation of $l_a$ given the outside of that vertex. For each term with distinct vertices, sum out the second measurement, since $e_{ab}$ ignores both vertices.
+
+Same-type edges have total expected weight $o(n)$ by Lemma~\ref{fourth}. On opposite types the other baseline is determined by one's own type. Use $2u_au_b=u_a^2+u_b^2-(u_a-u_b)^2$ and \eqref{mom} up to $o(1)$ on average, by Lemma~\ref{sim}. Thus the displayed activity sum equals
+\[
+            D_*-\tfrac12d_0^2\sum_{a<b}\EE e_{ab}(u_a-u_b)^2+o(n).
+\]
+Lemma~\ref{fourth} and the fixed separation between supports for different tables imply the claim.
+\end{proof}
+
+\subsection{Recovering actual word answers}
+Generator names are part of tables and are known from slots. Thus only $o(n)$ actual edges in expectation have wrong generator or orientation. Complete each compatible partial bijection to a permutation deterministically from $Z$. This affects $o(n)$ expected neighbourhoods at any fixed radius. Use $R$ greater than the longest word length, and initially work with the graph before completion.
+
+For each specified $\omega$ measure normally outside and use weight $e_\omega$, measuring all inside symbols diagonally. The weights sum to one in expectation for each root. Wrong generator or orientation along required walks costs $o(n)$ total mass. To transfer the table errors to these experiments let $U_{ab}$ sum all weights, including over roots, for neighbourhoods recording edge $a,b$. This sum ignores the endpoints. The corresponding indicators sum to at most $C_R\one_{E_{ab}}$ for a degree-dependent constant. The two summed bounds from \eqref{sweep} imply
+\[
+                 \sum_{a<b}\EE\pos{U_{ab}-C_R e_{ab}}=o(n),
+\]
+since each neighbourhood has boundedly many edges. For each recorded edge, $e_\omega$ ignores all of its neighbourhood. Sum out the inside measurements except at the endpoints and reinsert the ordinary observations at the summed sites. Completeness gives the same weighted mismatch probability. All terms for this edge now use the experiment of Lemma~\ref{equal}. The displayed bound and that lemma give $o(n)$ weighted mismatches altogether.
+
+With propagation correct the reported colours equal those of actual endpoints by the prefix rule. Distinct identifiers on distinct tested endpoints including the root then force true answers. Every allowed symbol passes the test. For any uniformly bounded function of the named neighbourhood and identifiers, the summed expectation in these experiments differs from the ordinary one by $o(n)$. Indeed identifiers are compatible with both measurements, the weights ignore changed sites and can then be replaced by the actual indicators using \eqref{sweep}. Thus the expected count of truly failing roots with distinct identifiers on distinct endpoints is $o(n)$, also after completion.
+
+Given $Z$, the completed permutations are fixed. Order all vertices. The entropy deficit of each tuple of distinct endpoints is at most the sum of their deficits conditioned on all predecessors and $Z$, by the chain rule at each record value. By bijectivity each vertex occurs at most $l+1$ times over roots. Thus mean tuple deficit is $o(1)$, and average variation from uniform tends to zero by Pinsker. Under the uniform law distinctness has probability at least $1/2$ by the choice of $k_0$. Actual failure depends only on $Z$, so its expected fraction tends to zero.
+
+To transfer the densities one cannot simply discard identifier collisions, whose probability need not vanish. At a root passing the actual test each designated bit has exactly one fixing word among its two encoders. Correct propagation forces the fixing word to report fixed, and the local rule forces the other answer. For a given root the sum of the outside weights ignores that root and differs from one by $o(1)$ in mean averaged over roots. As for the one-slot identity, the weighted mean report therefore equals the average diagonal probability up to $o(1)$. Lemma~\ref{sim} and \eqref{constraints} give limiting mean densities $1/L,1/L^2$ for the completed permutations.
+
+Finally approximate the distribution of the three statistics by rational mixtures of samples and take disjoint unions in these proportions, since all samples at a given length have equal size. The statistics average exactly. For fixed $e$ the failure fraction and both absolute density errors therefore fall below $\eps_e$ simultaneously, contradicting Proposition~\ref{fixedwords} if $e$ does not halt. This proves Proposition~\ref{dich} without assuming a joint law for incompatible measurements.

@@ -1,0 +1,80 @@
+{
+  "process": {
+    "compiler": "pdflatex"
+  },
+  "texlive_version": "2026",
+  "sources": [
+    {
+      "filename": "main.tex",
+      "usage": "toplevel"
+    },
+    {
+      "filename": "abstract.txt",
+      "usage": "ignore"
+    },
+    {
+      "filename": "SHA256SUMS",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/README.md",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/broken.json",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/construction.py",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/entropies.py",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/enumerate_checks.py",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/expected/entropies.out",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/expected/enumerate_checks.out",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/expected/formula_checks.out",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/expected/vectors.out",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/expected/verify.out",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/families.py",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/formula_checks.py",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/grid.json",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/vectors.py",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/verify.py",
+      "usage": "ignore"
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+\section{A computable separation before the queries}\label{sep}
+\begin{lem}[Quantitative gap]\label{gap}
+From the finite construction of Section~\ref{grow} one can compute a rational $\eta>0$ such that if every finite action rejects with probability at least $g=1/2$, expression \eqref{gmin} exceeds $\eta$ at every point of its domain.
+\end{lem}
+\begin{proof}
+Choose an integer $C_{\rm s}\ge2$ at least as large as the length of the program. Require it to bound the sum of cut entropies and the dimension bounds on all scores for both padded states, uniformly in the parameters. Include explicitly $1+E(P)$ for all $E$, $|f_*|+T+J+2$ and $|u_B-u_C|$ in the bound. This is effective by dimensions, since the two branch means are nonnegative and at most the respective unmeasured cut entropies by concavity. The unpadded target has all scores at least one. Its $AB$ supply and a $BC$ pair make $G$ deterministically. A uniform pair of dimension at least two can be reduced to a bit pair by using all two-element subset projectors divided by the square root of the number of subsets through a given index.
+
+Suppose \eqref{gmin} is at most $\eta$. By \eqref{dual},
+\[
+ E(U_q)\ge E(Z_z)-\eta(E(Z_z)+E(P))\ge(1-C_{\rm s}\eta)E(Z_z).
+\]
+Take $r_0=1-2C_{\rm s}\eta>0$. Since $r_0<1-C_{\rm s}\eta$, take a vanishing-error sequence on the unpadded states with $m/n\to r_0$. Enlarge the source isometry by an identity wire of $J$ bits to $B$. In Section~\ref{pull} use the structural symbol projections tensored with identity on all other inputs. In \eqref{trace} the exponent per input is at most
+\[
+       \sum_{i=B,C}[S_i(U_q)-r_0 S_i(Z_z)]+o(1)
+                 \le (2+4C_{\rm s}^2)\eta+o(1)=:\delta+o(1).
+\]
+
+\paragraph{Including the target instrument.}
+Use the relative-sign measurement of Section~\ref{grow} on the $m$ target references. Denote its product operators by $L_s$ and probabilities and conditional vectors by $p_s,\phi_s$. In \eqref{trace} replace $a_j$ by $a_{js}=\norm{(L_sA_j\otimes I)x_0}$ and sum also over $s$. Completeness leaves the bound unchanged. Choose subnormalized $\xi_s$ by projecting the conditional $B$ spectrum to eigenvalues at most $2^{-mu_B+m^{3/4}}$ and $C$ to eigenvalues at least $2^{-mu_C-m^{3/4}}$. The averaged squared norm error $\sum_s p_s\norm{\xi_s-\phi_s}^2=o(1)$ follows by concentration of the independent conditional surprisals, bounded on the fixed positive support. The $C$ projection cannot increase the $B$ marginal in positive order. The largest squared $B$ Schmidt coefficient and the $C$ rank are therefore at most $2^{-mu_B+o(n)}$ and $2^{mu_C+o(n)}$, respectively.
+
+Insert $\sum_s L_s^*L_s=I$ into each amplitude before \eqref{trace}. The bras after insertion are $\sqrt{p_s}\bra{\phi_s}$. Replacing $\phi_s$ by $\xi_s$ costs $o(1)$ in the Euclidean norm over $j$ by Cauchy--Schwarz with the averaged squared error and total squared branch norm at most one. Applying Cauchy--Schwarz with $\sum_s p_s=1$ then gives
+\[
+ \sum_{j,s}|\langle\xi_s|(L_s A_j\otimes\widehat B_j\otimes\widehat C_j)x_0\rangle|^2
+                         \ge 1-o(1).
+\]
+Select a term by the ratio argument of \eqref{back}. The backward contractions applied to $\xi_s$ give a vector $w$ of norm at most one with
+\[
+               \norm{\Pi_{\mathcal W}w}\ge2^{-n(\delta/2+o(1))}.
+\]
+The two Schmidt bounds persist under these contractions.
+
+\paragraph{Choosing constants.}
+Take an integer $B_0>1+\norm{(\ell(h))_h}_2$, $\epsilon_0=(2B_0)^{-2}$, $M'=1+|\cH|$ and let $D_{BC}$ be the dimension of the enlarged source $BC$. Choose rational $0<\kappa<1/2$ with
+\[
+          h_2(\kappa)+2\kappa\log D_{BC}<1/4,\qquad s_0=\kappa/8 .
+\]
+Choose rational $\eta>0$ so small that
+\[
+  2C_{\rm s}^2\eta<1,\qquad
+  \delta<\min(1/4,s_0\epsilon_0/(4M')),\qquad
+  40\sqrt{2\delta}<\kappa/2 .
+\]
+Search over decreasing dyadic candidates, dovetailing interval tests for strict inequalities. Sufficiently small candidates pass.
+
+Use the exact filter \eqref{filter} with $k=\lfloor s_0n\rfloor$. On $\mathcal W$ it loses at most a factor $2^{o(n)}$, and at $Z\ge\epsilon_0$ its norm is at most $\exp[-s_0n\epsilon_0/(2M')+O(1)]$, negligible against the projected norm. Thus in the normalized state mean charge differs from $\sum_h q(h)\ell(h)$ by at most $1/2+o(1)$ by Cauchy--Schwarz on the frequency vector and boundedness on the remaining tail.
+
+For the entropy estimates take $a=2\delta n$ in \eqref{cheb}. The error $\exp(-2\delta n)$ is negligible after normalization. The degree divided by $n$ is at most $40\sqrt{2\delta}+o(1)$ by the bound there. Including degree $2k$ for frequencies the total is at most $\kappa n$. Thus \eqref{count} has at most $2^{n/4+o(n)}$ product terms with coefficients of modulus at most one. Rank subadditivity gives $C$ entropy at most $mu_C+n/4+o(n)$. The operator norm triangle inequality and normalization give $B$ entropy at least $mu_B-n/2-n\delta-o(n)$. These estimates transfer to the exact filter by entropy continuity. Since $3/4+\delta<1$, the difference per input is at least $r_0(u_B-u_C)-1-o(1)$.
+
+Trace out the reference and invert the isometry on its image. Removing the extra $B$ wire costs at most $J$ per input by subadditivity. Apply Lemma~\ref{iso} to the remaining state with letter diagonal $p_n$. Use $(1-r_0)|u_B-u_C|\le2C_{\rm s}^2\eta<1$ before substituting \eqref{branch}, so the full $J$ cancels. In total,
+\[
+ \frac{f_n(p_n)+\sum_i\EE_{p_n}\ell(h_i)}{n}
+ \ge f_*+\bar\ell-6-o(1)\ge R_0-G_0/8-6-o(1).
+\]
+Here the two realization errors cost two, projection and the rate change cost at most one each, and the charge errors cost $1/2+\eta+o(1)$. Since $G_0>64$, this contradicts \eqref{negative}. The blocklength can depend on the hypothetical witness. Only $\eta$ must be computed in advance.
+\end{proof}

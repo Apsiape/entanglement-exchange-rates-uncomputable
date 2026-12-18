@@ -1,0 +1,73 @@
+\section{The fixed states and their feasibility test}\label{states}
+\subsection{From fixed points to matching tables}
+Let $g$ be the fixed generator count of Proposition~\ref{fixedwords}. At each site make $b=2g$ slots, one high (outgoing) and one low (incoming) per generator. A perfect action pairs the high slot at $p$ with the same generator's low slot at its image. Our target will instead pair them within each site. The prefix tables, colours, rational representatives, flags and weak signals below follow Xiao \cite[Secs.~3.1--3.3 and 4.2]{xiao}, with constants adapted to the fixed grid.
+
+Use all words in guards and relations, including both encoders of each bit and the two reports. For $l$ words take the least $k_0$ with $2^{k_0}\ge2(l+1)^2$. A colour consists of a $k_0$-bit identifier and an auxiliary index from $2l+1$ colours. Store colours for the empty word and every prefix. For an extension $w\mapsto ws$ by a generator, put the longer colour in the high table for $s$ and the shorter in the corresponding place of the low table. Exchange these roles for an inverse extension. Include the generator name in the table, omitting orientation. If matched tables agree, induction gives the colour of each actual endpoint by $\pi_{ws}p=\pi_w(\pi_s p)$. Report fixed exactly for equality with the root colour. Keep only symbols passing the Boolean test on these reports. Write $a_1,a_2$ for the density reports and $K$ for the root identifier.
+
+In a perfect action join each root to every different tested image by an undirected edge. Degree at most $2l$ permits greedy proper colouring by the auxiliary index. Arbitrary identifiers now work. For the converse, high entropy of identifiers will replace this choice of proper colouring.
+
+\paragraph{Representatives and records.}
+Assign each table two rational radii $0<x<1/4<y<1/2$, all radii distinct. For index $i=1,\dots,T$ use $x_i=i/(4T+4)$ and $y_i=1/4+x_i$. Use lexicographic order on the possible tables. The symmetric pairs $1/2\pm x,1/2\pm y$ receive total masses $(y^2-1/16)/(y^2-x^2)$ and its complement, split equally. Thus a draw $u_a$ has
+\begin{equation}\label{mom}
+             \EE u_a=1/2,\qquad \EE u_a^2=5/16 .
+\end{equation}
+Add one such choice to each slot in every combination. This gives the finite alphabet $\cH$ of symbols $h$. Distinct tables have separated supports. At each slot generate a flag $f_a$ and an inclusion $J_a$, independently across slots conditional on $h$, by
+\begin{equation}\label{flags}
+ \Prb(f_a=1\mid h)=\tfrac12+\alpha u_a(h),\qquad
+ \Prb(J_a=1\mid f_a)=r_a=c_a+\nu f_a,
+\end{equation}
+where $\alpha=1/4,\ \nu=1/8,\ c_+=5/8,\ c_-=1/4$. Write $w(d\mid h)$ for the law of $d=(f,J)$ and $w_q$ for its average under $q$ on $\cH$. When a high and low slot share a draw, their record law $w_*$ depends only on \eqref{mom} by affinity. With $b_\pm=c_\pm+\nu/2$ and $d_0=\alpha\nu$, their joint inclusion probability is
+\begin{equation}\label{joint}
+ d_*=b_+b_-+d_0(b_++b_-)/2+5d_0^2/16 .
+\end{equation}
+Use $w_\circ=w_*^{\otimes g}$ for the paired site.
+
+\subsection{Vectors}
+Fix $j\ge1$, $\gamma=2^{-j}$ and $u=\gamma^{12}$. For $y=\pm1$ put
+\[
+ \ket{q_v(y)}=\sqrt{1-v}\ket0+y\sqrt v\ket1,\qquad
+ Q_v(y)=\ket{q_v(y)}\bra{q_v(y)} .
+\]
+An included slot sends a noisy sign to $C$ with its purification at $B$,
+\[
+ \ket{p_1(y)}=\sum_{\epsilon=\pm1}\sqrt{(1+\gamma\epsilon)/2}
+       \ket{\epsilon}_B\ket{q_u(y\epsilon)}_C,\qquad
+ \ket{p_0(y)}=\ket{+1}_B\ket0_C.
+\]
+Call the included pair entropy $s_u$, independent of $y$. Define
+\begin{align*}
+ \ket{D_J}&=2^{-b/2}\sum_{y\in\{\pm1\}^b}\ket y_A\ket y_B
+                    \bigotimes_a\ket{p_{J_a}(y_a)},\\
+ \Theta(w)&=\sum_d\sqrt{w(d)}\ket{d,d}_{BC}\ket{D_J},\\
+ \ket{T_h}&=M^{-1/2}\sum_{s=0}^{M-1}\exp(2\pi\mathrm i s\ell(h)/M)\ket{s,s}_{BC},
+\end{align*}
+where $M=100|\cH|$ and $\ell$ numbers the symbols starting at zero. The tags $T_h$ are orthonormal. With $J_0=\lceil\log|\cH|\rceil+2$ set
+\begin{align}
+ X_q&=\sum_h\sqrt{q(h)}\ket h_A\ket{K(h)}_B\ket{T_h}\Theta(w(\cdot\mid h)),
+ &Y&=\Phi_{2^{k_0}}^{AB}\Phi_M^{BC}\Theta(w_\circ),\nonumber\\
+ U_q&=X_q\Phi_{2^{J_0}}^{AB}G,
+ & Z_z&=Y\Phi_{2^{J_0}}^{AB}G\,G_z .\label{vectors}
+\end{align}
+Let $z$ range on the segment joining a point mass and the uniform law on $2^{2b}$ points. Its entropy covers $[0,2b]$.
+
+These vectors have nonnegative real forms. Negative Fourier transforms at $B,C$ on a tag leave equal positive amplitudes on pairs of indices summing to $\ell(h)$ modulo $M$. The unmodulated pair has index zero. Hadamards at $C$ on the signal qubits give components $(\sqrt{1-u}\pm y\epsilon\sqrt u)/\sqrt2$ on active slots and equal positive components otherwise. For rational parameters these are effective algebraic vectors.
+
+\subsection{A compact question}
+Allow all real $q,z$ in their respective simplex and segment. For the $L$ of Proposition~\ref{fixedwords} ask for
+\begin{align}
+ &\EE_q a_i=L^{-i}\quad(i=1,2),\qquad\text{\eqref{mom} under $q$ at every slot},\nonumber\\
+ &\mathcal L(K,d)=\mathrm{Unif}(\{0,1\}^{k_0})\otimes w_q,\qquad
+ H(z)=H(w_q)-gH(w_*),\label{constraints}\\
+ & R(U_q,Z_z)\ge1 .\nonumber
+\end{align}
+Here $\mathcal L$ denotes law, with $h\sim q$ and $d$ drawn conditionally. Write $\mu$ for the mean number of inclusions per site. Under the equalities it agrees with the target mean. Direct tracing gives
+\begin{align}
+ S_B(U_q)&=1+J_0+\log M+H(w_q)+k_0+b+\mu s_u,\nonumber\\
+ S_C(U_q)&=1+\log M+H(w_q)+\mu h_2(u).\label{cuts}
+\end{align}
+At $B$, the labels at $A$ remove cross terms in $h,y$, and $C$ holds the duplicate record. The remaining noise state given $y,J$ is independent of $h$. At $C$, averaging the signs gives a diagonal signal. For $Z_z$ replace $H(w_q)$ by $gH(w_*)+H(z)$. Both cuts balance. In particular a feasible rate must be one.
+
+\begin{prop}[Dichotomy]\label{dich}
+If $e$ halts, \eqref{constraints} including the rate condition is feasible for every $j$. Otherwise it is infeasible for all sufficiently large $j$.
+\end{prop}
+Section~\ref{protocol} proves the positive assertion. The converse ends in Section~\ref{local}. Only the two report means carry $e$ in this compact question.

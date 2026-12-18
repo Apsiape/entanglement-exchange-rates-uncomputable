@@ -1,0 +1,17 @@
+\section{Finite rules and reproducibility}\label{checks}
+The \hyperref[archive]{archive and programs} include the finite instructions, their checker and four calculations with expected output. Use Python 3.11 or later with its standard library. In the program directory run
+\begin{center}
+\texttt{python -I -B verify.py}
+\end{center}
+to test the rule tables, including a deliberately altered carry entry. The checker compares each calculation with its expected transcript and compares the two outputs in each pair directly. The expected final line is \texttt{All checks passed.} Run each calculation separately with the same flags. The five transcripts are in \texttt{expected/}.
+
+\paragraph{What is exhaustive.}
+The machine-readable rules specify the wall and diagonal conditions, both counter passes, parsing and mask updates, wiring and bit encodings of Section~\ref{grid}. The file \texttt{grid.json} gives the 952 guarded clauses on 156 permutations. The checker exhausts the finite local transitions and their boundary cases by component, including every Boolean gate and each direction of table propagation. It also tests the evaluator on isolated guarded relations and compares decoded masks with four example lists. It does not enumerate all actions or the unbounded side lengths. The generators in \texttt{construction.py} and \texttt{families.py} represent the large alphabets and randomizations by their component rules. Examples cover all two-input Boolean predicates on two fixed signed words over permutations of three points, signed real Pauli matrices in dimensions $1,2,4,8$ and all labels of the real design on $2\times2$ and $2\times3$ grids. For each grid the checker computes every entry of $\EE B_l$ and of \eqref{design} exactly.
+
+\paragraph{Small calculations.}
+\texttt{vectors.py} and \texttt{entropies.py} compare direct tensor calculations with entropy formulas. They include cyclic walls of lengths two through eight, a binning variance, the overlap after coherent formation (\texttt{formation overlap}), two illustrative four-atom laws with moments \eqref{mom}, a Fourier observation, the one- and two-sign calibration and the rescaling in \eqref{amplify}. The joint inclusion probability is $3781/16384$. The auxiliary \texttt{case} lines give three marginal entropies, a joint entropy and four pairs of ray intersections with output and supply polygons in a separate example. Rational counts are exact. Entropies, transforms and eigenvalue comparisons here are numerical to the displayed precision.
+
+\texttt{enumerate\_checks.py} and \texttt{formula\_checks.py} compare finite sums with formulas for the growing construction. They cover the four-table flag experiment, the five-site type instrument, a binary erasure example, projector moments and retained kernels on the $2\times2$ grid, and \eqref{cheb} on $0,\ldots,81$. The flag numerators are $901,1019,1019,1157$ over $4096$. The instrument columns have squared norm one, and the binary example has fidelity one. The digests compare rational entries. The complex version is an auxiliary comparison. The filter test uses a rational recurrence and a separate decimal envelope. Its degree $224$ exceeds the sample length, so the small example tests suppression alone.
+
+\paragraph{Companion result.}
+The only use of \cite[Thm.~A, Cors.~1.1 and 7.1]{currencies}, version 2.1.2, is the comparison in Section~\ref{intro}. Neither reduction uses a reversible generating set theorem.

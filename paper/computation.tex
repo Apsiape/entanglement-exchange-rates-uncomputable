@@ -1,0 +1,110 @@
+\section{Precision, rate size and computability}\label{compute}
+\subsection{From a compact test to a decision}
+Write $A_e(q,z)$ for the sum of absolute errors in all scalar equalities of \eqref{constraints}, including every coordinate of the law equality. Minimize
+\begin{equation}\label{min}
+            A_e(q,z)+\pos{1-R(U_q,Z_z)}
+\end{equation}
+over the compact domain at fixed $e,j$. The target contains $G$, so all denominators are at least one. Equations \eqref{mod} and \eqref{ratio} give a computable common modulus for the rate. Squared norm change for square-root amplitudes is bounded by the $\ell_1$ change of the law by orthogonality of the labels. Finite entropies have the coupling modulus used in Section~\ref{matching}, including on faces of the simplex. All remaining maps use bounded sums and products. Thus with rate approximations at rational net parameters we can compute the minimum. For example denominator-$m$ rounding and distributing the deficit gives $\ell_1$ error at most $2|\cH|/m$ on the simplex. Logarithms at positive computable arguments here can be enclosed by intervals, using the entropy modulus at zero.
+
+A positive minimum can be recognized by a strictly positive lower endpoint. Run this search over all $j$ by dovetailing, alongside simulation of $e$. By Proposition~\ref{dich} exactly one side succeeds. Any algorithm supplying the required answers would decide halting. No equality test on computable reals or restriction to rational minimizers enters the proof.
+
+\paragraph{Dimension.}
+With $s=|\cH|$, take
+\begin{equation}\label{dimension}
+        D_0=\max\{10,\,2^{1+J_0+k_0+6b}M(s+1)\},\qquad D=2(D_0+1).
+\end{equation}
+The record uses $2b$ bits per holder, the signs $b$, the noise or signals $b$, and the adjustable GHZ at most $2b$. The other factors are the symbol or identifier, tag, Bell supply and common GHZ. The bound $D_0$ covers \eqref{vectors}. The extra dimension and qubit in $D$ allow the modifications below. Every set in this formula is specified before $e$ and $j$. Embeddings are reversible on their supports.
+
+\begin{lem}[Rational inputs]\label{rational}
+On every cube of side $d\ge10$, strictly positive rational real unit vectors of full local ranks outside the labelled products of links are effectively dense in the nonnegative real unit sphere. Given a computable vector there and a positive rational tolerance one can find such a point within that tolerance.
+\end{lem}
+\begin{proof}
+Full local ranks are open dense by the minor tests and a full-rank diagonal tensor. On full supports, put each link into Schmidt bases and absorb all local identifications in three complex unitaries. For $r$ blocks of link ranks $a_i,b_i,c_i$ one has
+\[
+ \sum_i a_ib_i=\sum_i a_ic_i=\sum_i b_ic_i=d.
+\]
+Thus $r\le d$ and each sum of individual link ranks is at most $d$. There are finitely many templates, each using at most $6d^2+5d$ real parameters including complex label coefficients and real Schmidt entries. The compact normalized parameter spaces have polynomial image. In any real sphere chart drop one coordinate of the real parts. The image has zero volume in dimension $d^3-1>6d^2+5d$, by covering bounded parameter boxes with small cubes and using the Lipschitz bound there. Hence the finite union is closed and contains no open real patch. Membership at algebraic points is decidable by quantifier elimination over real closed fields. Strictly positive real points approach the nonnegative sphere, and rational unit vectors are dense by stereographic parametrization. Enumerate them with the exact tests, dovetailing strict distance certificates.
+\end{proof}
+
+It follows from \eqref{ratio} and the nonnegative forms that this restricted oracle suffices for \eqref{min}. We next make precise the two different promises on the rate.
+
+\subsection{A narrow interval and the strict upper comparison}
+Write $x=E(U_q),y=E(Z_z)$ and let $C_{\rm s}$ bound both scores uniformly. Take a locally orthogonal product vector $P_0$. On each side replace the vector $X$ by
+\[
+                  \sqrt{1-p}\,P_0\oplus\sqrt p\,X
+\]
+for a small fixed rational $p>0$. The scores become $h_2(p)+px$ and $h_2(p)+py$ by \eqref{sum}. This preserves the unit-rate test, and all ratios lie within $C_{\rm s}p/h_2(p)$ of one. This width tends to zero. In the final ambient cube use fixed algebraic real local reflections taking the limiting product to the uniform product. For any $0<\eps<1$, first choose $p$ small enough, with strict slack, to put every amplitude in
+\begin{equation}\label{band}
+         ((1-\eps)d^{-3/2},(1+\eps)d^{-3/2})
+\end{equation}
+and the rates in the prescribed interval. Apply Lemma~\ref{rational} and \eqref{ratio}, keeping all scores at least $h_2(p)/2$. Using the modified rate in \eqref{min} proves Theorem~\ref{A}.
+
+\begin{prop}[One comparison]\label{strict}
+Under the restrictions of Theorem~\ref{A}, even with \eqref{band} and a uniform positive lower bound on all scores as above, $R<1$ is not semidecidable.
+\end{prop}
+\begin{proof}
+Define $d_+(q,z)=\sup_{E\in\cK}\pos{y-x}$. This has the sum of the two score moduli and vanishes exactly at the required comparison. Attach to the modified source a binary GHZ of small rational entropy $b'>0$ and a zero qubit to the target before the fixed rotations. Its smaller probability is computable by strict bracketing in $(0,1/2)$ since binary entropy is continuous and strictly increasing there. Keep all previous slack and perturb to the rational class changing each score difference by less than $b'/4$. Thus a positive answer to $R<1$ certifies $p d_+>3b'/4$, and $p d_+>5b'/4$ ensures an answer.
+
+Choose a finite net so $A_e$ and $p d_+$ each vary by less than $b'/4$ to the chosen neighbour. At every net point require either a certificate $A_e>b'/2$ or a positive answer. A feasible point prevents success at its neighbour. Infeasibility gives a positive minimum of $A_e+p d_+$, so for all sufficiently small $b'$ every net point succeeds. Dovetail over decreasing $b'$ and over $j$. This would semidecide nonhalting.
+\end{proof}
+
+\begin{cor}[Upper bounds and monotone lists]\label{upper}
+Even on the restricted fixed cube of Proposition~\ref{strict}, no uniform procedure issues certified rational upper bounds converging to the rate on every pair. There is no sequence $(E_i)_{i\ge1}$ in $\cK$ with values uniformly computable in $i$, the input state and the requested precision on this domain, for which
+\[
+        R(X,Y)=\inf_{i:E_i(Y)>0} E_i(X)/E_i(Y)
+\]
+on every such pair.
+\end{cor}
+\begin{proof}
+Wait for a certified bound below one. For the list, dovetail interval evaluations looking for $E_i(X)<E_i(Y)$ with positive denominator. Either procedure would semidecide the forbidden comparison.
+\end{proof}
+
+\subsection{Absolute error one with large rates}
+To compute $d_+$ without increasing the dimension, choose a large integer $m$ and put
+\[
+ p=m^{-2},\quad r=2^{-m},\quad H_m=h_2(r)/r,\quad
+ \lambda_m=p/r,\quad a=pH_m-h_2(p).
+\]
+Then $m\le H_m\le m+2$ and eventually $0<a<1$, since $h_2(p)/p\le2\log m+2$. With $G^{\rm ent}_a$ a binary GHZ of entropy $a$, use
+\[
+ V=(\sqrt{1-p}P_0\oplus\sqrt p\,U_q)G^{\rm ent}_a,\qquad
+ W=\sqrt{1-r}P_0\oplus\sqrt r\,Z_z ,
+\]
+padding $W$ by a zero qubit. Their scores are $p(H_m+x)$ and $r(H_m+y)$. Consequently
+\begin{align}
+ L_m&=\pos{1-R(V,W)/\lambda_m}
+      =\sup_E\frac{\pos{y-x}}{H_m+y},\nonumber\\
+ H_m L_m&\le d_+\le(H_m+C_{\rm s})L_m .\label{amplify}
+\end{align}
+The width is at most $C_{\rm s}^2/H_m$. In particular
+\[
+  \lambda_m\frac{H_m}{H_m+C_{\rm s}}\le R(V,W)\le\lambda_m(1+C_{\rm s}/H_m).
+\]
+The limiting states are the same product, uniformly. Rotate as for \eqref{band}, then use Lemma~\ref{rational}. With numerator bound $C_{\rm s}'$ on the final cube, take $b_0=rm$ in \eqref{ratio} and make the perturbation rate error less than one by \eqref{mod}. These choices are effective even though the compensating GHZ probability need only be computable. The response with allowed error one therefore estimates $R(V,W)$ within two. Multiplication of the inferred $L_m$ by $H_m$ adds error at most $2H_m/\lambda_m$. Both this error and the width in \eqref{amplify} tend effectively to zero. Minimize $A_e+d_+$ as before. This proves Theorem~\ref{B}, with rates asymptotic to $2^m/m^2$ and relative error tending to zero.
+
+The same calculation excludes a known nondecreasing computable error allowance $f(R)=o(R/\log R)$ at high rates. The perturbed rate is eventually at most $3\lambda_m$ and tends uniformly to infinity. Search for the desired strict bound on $H_m(1+f(3\lambda_m))/\lambda_m+C_{\rm s}^2/H_m$.
+
+\subsection{The halting oracle in the other direction}
+\begin{lem}[Finite trees]\label{trees}
+Fix finite input and output spaces and a pure input. Every LOCC output state can be approximated arbitrarily closely in trace norm by the average output of a finite LOCC tree with pure leaves. Each local instrument in the tree has algebraic Kraus entries and satisfies the completeness relation exactly. This includes almost surely terminating protocols and channel-norm limits.
+\end{lem}
+\begin{proof}
+For almost sure termination truncate at large depth with a fixed local fallback on the remaining mass. For limits first approximate the channel at the required accuracy. At bounded depth refine local outcomes into single Kraus operators and retain the prescribed continuation. The range of each operator can be recoded into dimension at most its input dimension, with the embedding absorbed into its continuation. For general outcome spaces use the trace of the instrument's Choi measure as a dominating finite measure, with measurable conditional continuations. Entrywise densities form a positive matrix almost everywhere by testing a countable dense set of vectors. Columns of the positive square root give a measurable finite Kraus refinement per outcome.
+
+At a node record the pair of the effect $K^*K$ and the Choi matrix of the full channel contribution through this outcome, including its continuation. Both lie in fixed finite real coordinate spaces. Divide by $t=\tr K^*K$ on nonzero contributions. The normalized coordinates are bounded because the continuation preserves trace and the untouched input dimension is fixed. Integrate with weight $t$. Partition a bounded coordinate box into small cubes and choose a representative from each positive-mass cell. The resulting finite weighted sum approximates both integrals. For weights $w_i$ the summed effect $S=\sum_i(w_i/t_i)K_i^*K_i$ tends to identity. Replace the selected operators by
+\[
+                         \sqrt{w_i/t_i}\,K_iS^{-1/2}.
+\]
+This gives exact completeness. Indeed this precomposes the whole weighted sum of branch maps with conjugation by $S^{-1/2}$ on the acting input. This conjugation tends to the identity map, so the channel error tends to zero. Proceed inductively down the finitely many selected continuations, taking each error arbitrarily small. Finally approximate each stacked Kraus isometry by a full-column-rank algebraic matrix and orthonormalize the columns. This is continuous at the original isometry and remains algebraic. Refine discards in local bases. Finite tree outputs depend continuously on the matrices.
+\end{proof}
+
+\begin{prop}[Oracle upper bound]\label{oracle}
+On pure triples with algebraic amplitudes and arbitrary finite dimensions, strict rational lower bounds on the rate are uniformly enumerable. A halting oracle suffices to detect infinity and approximate every finite rate to any requested rational tolerance.
+\end{prop}
+\begin{proof}
+Use exact ranks and Lemma~\ref{remove} for product targets and split inputs. Otherwise find rational $c_X>0$ below every $E(X)$. Enumerate all finite algebraic trees taking $n$ inputs to the space of $m$ targets for all $n,m$, checking completeness by exact algebraic equalities. For branches $(p_i,\psi_i)$ bound $|E(\psi_i)-mE(Y)|$ by the smaller of the dimension bound and \eqref{mod} at purified distance to $Y^{\otimes m}$, using just the dimension bound at distance one. Round the average upward to rational $B$ with at most one unit slack. Average monotonicity gives
+\[
+          mE(Y)\le nE(X)+B\le(n+B/c_X)E(X).
+\]
+Thus $m/(n+B/c_X)$ is a lower bound by \eqref{dual}. Enumerate rationals strictly below it. Along vanishing-error conversions of bounded block ratios, approximated using Lemma~\ref{trees}, mean squared branch distance tends to zero by pure-target overlap. Split at a small fixed distance. The exceptional weight vanishes and costs $O(m)$ per branch. On the rest \eqref{mod} divided by $n$ becomes arbitrarily small as that distance decreases. Hence $B/n\to0$ and every strict lower bound is reached (negative bounds are automatic). A halting oracle decides each strict search. Bisect under a computable upper bound from any entangled target cut.
+\end{proof}

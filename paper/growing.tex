@@ -1,0 +1,116 @@
+\section{A finite query list when dimensions grow}\label{grow}
+We now prove Theorem~\ref{C}. The program determines the alphabet and signal dimensions. The advantage is quantitative. Once we have a computable lower bound on the minimum violation in the negative case, we can list all rate queries before receiving a reply.
+
+\subsection{The quantitative signals used here}
+We specify the imports from Xiao \cite[Secs.~2, 3, 4.2--4.4, 8.1--8.2 and App.~A]{xiao}. Use Proposition~2 via Appendix~B as in Section~\ref{grid}, now directly with gap $g=1/2$. Let $d$ count generators, $l$ the tested words and $D_w$ their total length. Merge duplicate words, substitute true for the empty word and evaluate constant tests directly. Use the same prefix convention, with $k$ identifier bits per vertex and $2l+1$ auxiliary colours. Allow exactly the structural assignments passing all local challenges. Use the radii $i/[4(C_{\rm tab}+1)]$ and $1/4+i/[4(C_{\rm tab}+1)]$ for the $C_{\rm tab}$ tables (enumerated after fixing $k$) with the probabilities of Section~\ref{states}. Put $\Delta_{\rm tab}=1/[4(C_{\rm tab}+1)]$. An empty alphabet precludes a perfect action. For a constant test or an empty alphabet the list is empty (take side one). Otherwise $d,l,D_w\ge1$.
+
+For clarity the notation in this section is local to the growing construction. With $\operatorname{bit}(x)$ the bit length of $\lceil x\rceil$, take $\alpha=1/16,\ d_r=1/3$ and
+\begin{align*}
+ k&=\operatorname{bit}(8l/g),&
+ \vartheta&=(2+16dD_w/(g\alpha^2d_r\Delta_{\rm tab}^2))^{-1},\\
+ j&=2\max\{32,\operatorname{bit}(512/\vartheta),\operatorname{bit}(24ld/g)\},&
+ \gamma&=2^{-32j},\qquad \beta=\gamma^{2+1/32},\\
+ B_*&=\beta\gamma^2,\qquad u=\gamma^{12},&
+ \ell_0&=2+\lceil160/(\vartheta\beta)\rceil,\quad t=u^{\ell_0},\quad\tau=t^2,\\
+ r_*&=32j\cdot12\ell_0,\qquad p_*=\vartheta\tau r_*tB_*,&
+ N_{\rm pack}&=1+\left\lceil64/p_*+4(128/p_*)^2/\gamma^6\right\rceil .
+\end{align*}
+Pack $N_{\rm pack}$ vertices into one letter with $b=N_{\rm pack}d$ row and $b$ column positions. Its structural part $h\in\cH$ includes $K(h)$ of length $N_{\rm pack}k$ and all representatives $u_i,v_i$ for rows and columns. The other inputs are unrestricted signs $x,y$ of length $b$ each. Draw independent flags $A_i,R_i$ with probabilities $1/2+\alpha u_i,1/2+\alpha v_i$. Include rows and columns independently given the flags with probabilities $\tau(1+\beta A_i)$ and $(1+R_i)/3$. The record $F$ of flags and both masks has conditional law $w(f\mid h)$. Use one coherent record copied at both receivers. Their individual signal laws agree with those in the cited estimates.
+
+Let $\rho_y$ be the average of $Q_u(yD)$ for a sign $D$ of mean $\gamma$. The prescribed marginal signals given a letter and record are tensor products over these groups, with fixed pure omissions,
+\[
+\begin{array}{c|cc}
+ \text{group}&B&C\\\hline
+ h&\text{basis label }K(h)&\text{fixed}\\
+ x\text{ together}&\text{basis label }Mx& Q_t(x_i)\text{ on included rows}\\
+ y_i\text{ separately}&\rho_{y_i}&\rho_{y_i}\text{ if included}.
+\end{array}
+\]
+Here $M$ is a binary matrix with $a=\lfloor(1-\gamma^6)b\rfloor$ rows, identifying signs with bits. For $n$ letters of arbitrary joint law $p$, let $f_n(p)$ be the entropy of the averaged $B$ signals with records minus that at $C$ with records.
+
+For the hash in \cite[(12)]{xiao} put $b_0=1+2\gamma^2\sqrt{u(1-u)}$, $D'=\diag(1-u,u)^{\otimes b}$ and
+\[
+ \Delta_z=2^{-b}\sum_x(\one_{\{Mx=z\}}-2^{-a})\bigotimes_i\rho_{x_i}.
+\]
+Enumerate matrices until $\sum_z\norm{(D')^{-1/4}\Delta_z(D')^{-1/4}}_{\rm F}^2\le2^{-b}b_0^b$. This is algebraic. The expectation is $(1-2^{-a})2^{-b}b_0^b$ since distinct inputs collide with probability $2^{-a}$ and the one-site weighted square is $b_0$.
+
+Use the unrounded charge of \cite[Sec.~8.2]{xiao},
+\begin{align*}
+ a_i&=1/2+\alpha u_i,\qquad \bar r_i=1/2+\alpha d_r v_i,\\
+ P_i&=1/4+\alpha u_i/2+\alpha d_r v_i/2+\alpha^2d_r(u_i^2+v_i^2)/2,\\
+ \ell(h)&=\sum_{i=1}^b\left[-(1-\bar r_i)h_2(u)+\tau h_2(t)(1+\beta a_i)
+                   -\tau h_2(t)\gamma^2(\bar r_i+\beta P_i)\right].
+\end{align*}
+Write $\bar\ell$ for substitution of the moments \eqref{mom}. Put $R_0=N_{\rm pack}k+a$ and $G_0=\vartheta\tau h_2(t) B_* b$.
+
+\paragraph{Imported negative bound.}
+By Xiao \cite[(5)--(6), Prop.~6, (14), (31)--(34), Sec.~8.1 and App.~A]{xiao} the score is $f_n(p)+\sum_i\EE_p\ell(h_i)$, summing over letters. In the negative case for \emph{every} $n$ and \emph{every} such law,
+\begin{equation}\label{negative}
+                f_n(p)+\sum_i\EE_p\ell(h_i)<n(R_0-G_0).
+\end{equation}
+Indeed $N=nb$ in Xiao's notation, so the reverse weak inequality is exactly the high-score hypothesis \cite[(14)]{xiao}. With this choice of $j$, Xiao's explicit estimates \cite[App.~A and (33)]{xiao} would yield rejection strictly below $g$, uniformly in $n$. Here $1/b\le\gamma^6$ and $\ell_0\ge2$.
+
+\begin{lem}[An aligned experiment without an action]\label{aligned}
+At each position draw one common representative in $(0,1)$ with moments \eqref{mom}, independently between positions, then generate both record halves as prescribed. Draw the identifiers and row signs $x$ uniformly and independently of one another and of the records and representatives. Set $y_i=\sigma_i x_i$ for any fixed signs $\sigma_i$. The one-letter entropy difference $f_*$ of these signals satisfies
+\[
+                   f_*+\bar\ell\ge R_0-G_0/8,\qquad G_0>64 .
+\]
+This experiment requires no admissible structural string.
+\end{lem}
+\begin{proof}
+Sign flips on columns are local phase conjugations. Take $\sigma_i=1$. Under the common draw the pair law $w_*$ of the records is universal, since each flag is affine. Expanding gives
+$\EE(1+\beta A_i)(1+R_i)/3=\EE(\bar r_i+\beta P_i)$.
+The column signs are uniform given the flags, and conditional on flags and masks the weak signals at $C$ factor by position. In the score calculation of Xiao \cite[(5)--(6), (11)--(13)]{xiao} the full-column entropy deficit is therefore zero. Each simultaneous inclusion contributes mutual information at least $\gamma^2 h_2(t)(1-e_\ell)$, where
+\[
+ e_\ell=\frac{1+\ln(1/u)+2t}{\ln(1/t)},\quad
+ v=\sqrt{2^{a-b}b_0^b},\quad w_a(v)=2va+(1+v)h_2(v/(1+v)).
+\]
+More explicitly, the $B$ entropy contains the column entropy $bh_2(u)$ plus the independent identifier and the conditional hash contribution, the latter two at least $N_{\rm pack}k+a-w_a(v)$ by \cite[(12) and the following continuity bound]{xiao}. Subtracting the separate $C$ entropies cancels the first two terms of the charge. Adding back the simultaneous mutual informations cancels the last up to loss at most $2\tau h_2(t)\gamma^2 e_\ell b$. This gives \cite[(13)]{xiao} on the aligned law.
+
+Since $t=2^{-r_*}$, $G_0\ge p_* b>64$. Also $\ln b_0\le2\gamma^8$ gives $\ln v^2\le-b\gamma^6/4$. Thus $v^{-2}\ge1+b\gamma^6/4>(128/p_*)^2$, whence $w_a(v)<p_*b/64+2<G_0/16$, as in \cite[App.~A]{xiao}. Finally $e_\ell<5/\ell_0<\vartheta\beta/32$, so the simultaneous loss is below $G_0/16$.
+\end{proof}
+
+\subsection{The states and the gap}
+Appendix~\ref{real} constructs a real algebraic isometry $V$ with inputs $h,x,y$ and auxiliaries. Its entropy difference on any $n$-letter quantum input is at most $f_n(p)+n(T+1)$ for the letter diagonal $p$, and at least $f_n(p)+n(T-1)$ for diagonal inputs with independent maximally mixed auxiliaries. The integer offset $T$ is given in \eqref{offset}. At fixed record the structural group has a removable tag of size $m_h$, a table of size $|\mathcal R|$ and an auxiliary input of size $d_z$ going to $B$.
+
+Let $X(q)$ purify at $A$ the input with structural law $q$, independent uniform $x,y$ and independent maximally mixed auxiliaries, followed by $V$. Write $D_f$ for the attached vector with references at $A$ of the nonstructural groups at record $f$. In particular its sign inputs are purified \emph{independently}. Define
+\begin{align*}
+ Y&=\Phi_{2^{N_{\rm pack}k}}^{AB}\Phi_{d_z}^{AB}\Phi_{m_h}^{BC}\Phi_{|\mathcal R|}^{BC}
+       \sum_f\sqrt{w_*^{\otimes b}(f)}\ket{f,f}_{BC}\ket{D_f},\\
+ J&=\lceil\log|\cH|\rceil+2,\qquad U_q=X(q)\Phi_{2^J}^{AB},\qquad
+ Z_z=Y\Phi_{2^J}^{AB}G_z .
+\end{align*}
+Use the probability segment from a point mass to the uniform law on at least two and at least as many labels as record values. Project the reference sign registers of $Y$ onto each relative-sign subspace $y_i=\sigma_i x_i$, retaining the signs. Each branch has uniform $x$ and prescribed $y$. The lower estimate in Appendix~\ref{real} applies to the data groups, with the structural contribution replaced exactly by $N_{\rm pack}k+\log d_z$. Hence for the branch averages $u_B,u_C$ of the respective cut entropies on $Z_z$,
+\begin{equation}\label{branch}
+                    u_B-u_C\ge f_*+T-1+J .
+\end{equation}
+The shared $G_z$ contributes equally to both.
+
+Tensor both sides with the rational vector
+\[
+ P=G^{\otimes2}(\ket{100}+2\ket{010}+2\ket{001})/3 .
+\]
+Write $r(q,z)=R(U_qP,Z_zP)$. Minimize
+\begin{equation}\label{gmin}
+ \left|\sum_h q(h)\ell(h)-\bar\ell\right|
+ +\sum_{i=B,C}|S_i(U_q)-S_i(Z_z)|+\pos{1-r(q,z)}.
+\end{equation}
+The pad cancels in the unit comparison and guarantees denominators at least two.
+
+If $e$ halts use $N_{\rm pack}$ disjoint copies of a perfect action, packing corresponding vertices. Sample identifiers, auxiliary colours and common representatives as in Section~\ref{protocol} and \cite[Sec.~4.2]{xiao}. For their average letter marginal $q$ the mean charge is $\bar\ell$. Given the identifiers, the records are a fixed permutation of independent paired records. Each edge has just one row end and one column end. The row records alone therefore have product law, and likewise the columns, even with loops. Hence $\Delta=H(w_q)-bH(w_*)\ge0$. Both $S_B(X(q))-S_B(Y)$ and $S_C(X(q))-S_C(Y)$ equal $\Delta$. In fact the structural tag and table supply maximally mixed marginals and the controlled unitary acts on a maximally mixed input. The identifier is uniform independent of the record. The mean conditional data entropy is unchanged since the joint row record and each separate column record agree in law with their target marginals. Choose $H(z)=\Delta$.
+
+Lemma~\ref{code} and the erasure protocol of Section~\ref{protocol} now give rate at least one. After decoding the representatives, $B$ removes also the table-controlled unitaries of \eqref{struct}, releasing the fixed pairs in $Y$. Move whole column groups with their records and references, leaving row hashes intact. Conditional data then depend only on the record, exactly as required for the fibre rotations. Extra pairs are available at positive yield by Lemma~\ref{remove}, since the $AB$ supply and the $C$ tag or table give entanglement across every cut. Thus \eqref{gmin} has a zero.
+
+In the negative case Lemma~\ref{gap} below gives a computable $\eta>0$ with \eqref{gmin} greater than $\eta$ everywhere. This proof uses the two-entropy projection with a quantitative loss. Take a finite rational net of variation less than $\eta/8$ for \eqref{gmin}, using \eqref{mod}, \eqref{ratio} and the entropy bounds of Section~\ref{compute}. All finite spectra on this net have effective algebraic isolating data, so all non-rate terms can be enclosed to any precision.
+
+\subsection{The actual questions}
+Choose a common positive integer $k'$ with $1/k'<\eta/64$. Ideally ask for the rate from $(U_qP)^{\otimes k'}$ to $Z_zP$, exactly $k'r(q,z)$ by \eqref{dual}. Set aside one factor $P$ at each end and embed the residual vectors in a common real cube of power-of-two side $d'$ sufficient for the entire list. Approximate them by full-rank rational unit vectors, using the open dense minor conditions and stereographic search of Lemma~\ref{rational} without a positivity constraint. Restore $P$ exactly. Both local ranks are $8d'$ at every party. Choose tolerance \emph{after} enlarging the spaces so \eqref{ratio} gives perturbation error below one, using the known score bounds and the two GHZ factors. Dividing by $k'$ costs less than $\eta/32$ including the oracle error. Together with numerical work this gives each net value to error below $\eta/8$. Compare the smallest estimate to $\eta/2$.
+
+Let $C_{\rm s}$ be the score bound of Appendix~\ref{sep}, chosen at least as large as the length of the program. Then
+\[
+  2/C_{\rm s}\le r(q,z)\le C_{\rm s}/2,\qquad
+  k'>64/\eta>128C_{\rm s}^2 .
+\]
+The last inequality follows from $2C_{\rm s}^2\eta<1$. Each queried rate is within one of $k'r(q,z)$ and hence exceeds $256C_{\rm s}-1$. The branch requiring queries occurs at unbounded program lengths, since finitely many exceptions to a computable decision rule would make halting decidable. On the ideal query, absolute error one gives absolute error $1/k'$ on division and relative error at most $1/(k'r(q,z))$.
+
+To see the exclusion of labelled products of links, consider triples of maps on the flattening supports giving the same tensor on acting separately on each leg. For the three-term factor of $P$ take $\ket1\mapsto\ket0$ divided by the respective coefficient and kill $\ket0$. Each yields $\ket{000}$. Tensor with identity elsewhere to get a nonzero triple of square-zero maps. This property survives invertible local changes. On a labelled product of links, Schmidt scaling reduces each block to the sum of terms $(i,j)_A(i,k)_B(j,k)_C$. Off-block maps must vanish since only one leg would leave the block and the original supports are full. Comparing actions on $A,B$ forces the $A$ map to preserve $j$, and comparison with $C$ forces it to preserve $i$. Likewise all maps are diagonal. Their entries agree on every triple, hence are constant on each block. Square zero forces zero, a contradiction. With Appendices~\ref{real} and \ref{sep} this proves Theorem~\ref{C}.

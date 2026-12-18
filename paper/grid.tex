@@ -1,0 +1,80 @@
+\section{Encoding a permutation test in two densities}\label{grid}
+A finite action assigns permutations of a nonempty finite set to generators. We compose from right to left, so $\pi_{ws}=\pi_w\pi_s$. A challenge reads whether specified words fix a uniformly sampled point, then applies a Boolean predicate.
+
+\paragraph{Imported gap.}
+Use Xiao \cite[Prop.~2, App.~B]{xiao} throughout. Given a program $e$, one effectively obtains a test. If $e$ halts there is a finite action passing at every point. Otherwise \emph{every} finite action rejects with probability at least $1/2$ for the single challenge constructed in Xiao's Appendix~B. Appendix~B combines the tailored-game theorem of Bowen, Chapman and Vidick \cite[Thm.~2.31]{bcv} with the local constraints of the subgroup test of Bowen, Chapman, Lubotzky and Vidick \cite[Def.~7.1]{bclv}. The tailored-game theorem strengthens the halting reduction of Ji, Natarajan, Vidick, Wright and Yuen in $\mathrm{MIP}^*=\mathrm{RE}$ \cite[Thm.~12.7]{jnvwy}. If $e$ halts, the tailored game admits a perfect Z-aligned permutation strategy commuting along edges. Otherwise its synchronous value is below $1/2$. We take the conjunction over positive-weight challenges, which can only increase the failure probability. The gap matters because we will recover actions with small error.
+
+\begin{prop}[Fixed words]\label{fixedwords}
+There is a fixed Boolean test of word fixed points on finitely many generators, with two designated fixed-point reports. From $e$ one can compute an integer $L\ge2$ for which the following dichotomy holds. If $e$ halts, a finite action passes everywhere with report densities $1/L,1/L^2$. Otherwise there is a rational $\eps_e>0$ such that no finite action has failure fraction and both absolute density errors below $\eps_e$.
+\end{prop}
+
+We prove this in stages. Temporarily allow a fixed number of bits at a vertex and their inspection at bounded word distance. Use commuting shifts $D_1,\ldots,D_5$, with a wall bit $W_i$ invariant under all shifts except $D_i$. Forbid consecutive walls on one axis. For each pair $i<j$, store a diagonal bit invariant under $D_iD_j$ and the three unrelated shifts. Force one at double walls and zero at single walls. An expectation bit, invariant under the three unrelated shifts, names the next single wall. Along $D_iD_j$ keep it at no wall, require a match and toggle at a single wall, and allow either successor at a double wall. The densities are those of $W_1$ and $W_1W_2$.
+
+\begin{lem}[Forcing the side]\label{side}
+In a random rooted diagram with the indicated permutations and bits, invariant in law under moving the root by each generator, suppose all these rules hold almost surely and the two densities are $1/L,1/L^2$. Almost surely the shift orbit pulled back to $\mathbb Z^5$ has walls at residues of spacing $L$ in every direction. The five phases from the preceding walls are jointly uniform. The diagonal bits indicate equal phases.
+\end{lem}
+\begin{proof}
+By invariance the rules hold at all words almost surely. Write $W_i\subseteq\mathbb Z$ for the wall locations on axis $i$. For each $i$, translation invariance gives
+\[
+ \Prb(\min W_i=a)=\Prb(\min W_i=0)\qquad(a\in\mathbb Z),
+\]
+where the event requires a minimum to exist. For distinct $a$ these events are disjoint, so the common probability is zero. The same argument applies to a maximum. Thus every nonempty wall set is almost surely unbounded in both directions. Alternation excludes just one nonempty set in a pair. At any intersection of two walls the diagonal through them cannot meet a single wall. Thus for any two wall locations $a,b$ on different axes their respective displacement sets $W_i-a$ and $W_j-b$ coincide. In particular the next positive displacement is common to all walls. Either there are no walls or all have a common spacing $l$. Conditional on $l$ the separate shifts make all phases uniform jointly. Put $T=1/l$, or zero for empty sets. Then $\EE T=1/L$ and $\EE T^2=1/L^2$. Zero variance forces $l=L$. Moving simultaneously until one phase reaches zero identifies the diagonal bit.
+\end{proof}
+
+\subsection{A finite instruction set}\label{instructions}
+Compile the variable test into registers $P_i$ for permutations and bits $b_i$ evaluated at a point $p$. Use five types, in the order
+\begin{equation}\label{gates}
+ P_i=\id,\quad P_iP_j=P_k,\quad b_i=\one_{\{P_jp=p\}},
+ \quad b_k=1-b_i b_j,\quad b_i=1 .
+\end{equation}
+Permutation equalities are tested at $p$. Unused indices are zero. Use a register for identity, impose a product with the identity as output for each inverse, and build words by products. After fixed-point tests, NAND gates evaluate the conjunction and the last type requires acceptance. This compilation is effective and acyclic apart from specifying inverses. The interpretation of a compound word will use product equations at all visited points.
+
+Here is a convenient explicit choice of the size code. Compile \emph{before} choosing $L$. Write bits least significant first, with $e$ initial zeros for an integer program index, followed by a one. Encode each instruction $(a,i,j,k)$ by
+\[
+             1^a0\,1^i0\,1^j0\,1^k0,\qquad 1\le a\le5.
+\]
+Append a zero in the type field to stop. Set the next bit to one and all higher bits to zero. The resulting $L$ exceeds every address, the code length and two. In particular $v_2(L)=e$. Only a counter and a unary parser need to run inside the grid.
+
+Use the first three phases for addresses, the fourth for tape position and the fifth for time. A phase is zero at a wall and last just before a wall. A shift towards a boundary reads the next wall bit to detect the last phase. Array recurrences stop at the boundaries. The following are finite Boolean rules, with a fixed number of fields even when the program changes.
+
+\smallskip\noindent\emph{Counter.}
+Use two tracks per time cell, one tick per track. Initially each tape bit and outgoing carry is zero. At a tick replace bit $x$ and outgoing carry by $(x\mathbin{\rm xor} c,xc)$, where $c$ is the preceding tick's outgoing carry one position to the left. At tape zero use $c=1$ for the first $L$ ticks and zero for the next $L$. Each track runs from phase zero to the last phase. The second track starts from the final state of the first, using a duplicate of that state constant along time, checked at the last phase. The final bits of the second track are likewise copied along time. This uses only neighboring cells and wall tests.
+
+\smallskip\noindent\emph{Parser.}
+Scan those bits in the positive tape direction by storing the before and after states in adjacent cells. Start with three zero indicators and an empty five-bit mask and skip zeros up to the initial one. Count type strokes to five, rejecting overflow. Zero with count zero freezes the mask forever. Zero with positive count saves that type, initializes three indicator bits to $W_1,W_2,W_3$, and enters the first address field. In field $a=1,2,3$ a one shifts indicator $a$ forward one cell along address axis $a$, filling zero at its wall. Concretely its next value at this address is the present value one step back, or zero at the wall. Copy the other indicators. A zero ends a field. At the third end set the saved mask bit if all three indicators hold, and return to counting types from zero. Leave other mask bits unchanged. Require a frozen state at the tape end and copy the final mask constantly along tape and time at each address.
+
+\smallskip\noindent\emph{Wiring.}
+Add permutations $L_a$ for $a=1,2,3$. They preserve walls and diagonal bits and commute with every $D_i$ except possibly $D_a$. Require $L_a p=L_b p$ where address phases $a,b$ agree. Store one Boolean value per address axis, constant along the other four directions within a box, also equal across equal addresses. Wherever a mask bit is set, apply its test in \eqref{gates} at that point, using respectively axes $1,2,3$ for indices $i,j,k$ in both sorts of registers.
+
+The guarded clauses in \texttt{grid.json} encode these rules as described in Appendix~\ref{checks}.
+
+\begin{lem}[Reading and transporting the instructions]\label{wire}
+Let $L$ be encoded as above. In any coloured diagram of spacing $L$ satisfying the counter, parser and wiring rules of Section~\ref{instructions} and the wall and diagonal rules above, the frozen mask at each address $(i,j,k)$ is the prescribed one. At the simultaneous walls, called origins, the induced permutations and bits satisfy every instruction pointwise. Conversely any solution of the instructions extends to an everywhere correct diagram on its product with five cycles of length $L$.
+\end{lem}
+\begin{proof}
+Each tick conserves the represented integer including in-flight carries of weight twice the sending position's weight, apart from the injected unit. There is no overflow since $L<2^L$. The last $L$ ticks clear every carry, so the tape contains the bits of $L$.
+
+Induction along tape gives common control at all addresses. After $r$ strokes the active indicator holds precisely at coordinate $r$, by the zero boundary condition. Consequently each instruction sets exactly its addressed bit and the suffix cannot change it. These recurrences are local even on quotients of the grid, since they can be checked on the pulled-back box.
+
+Each $L_a$ preserves the other phases by commuting to their walls. It preserves phase $a$ by commuting along any other axis to equality with $a$ and using the diagonal. This also holds for the inverse. Hence $D_a^{-i}L_aD_a^i$ restricts to a permutation of origins. Transport it to the point with phase $i$ on both axes $a,b$. Commutation with the other shifts and equality of the two maps there identify the two restrictions. Denote the common map by $P_i$. For the shift product $D^\alpha$ to any address from an origin, we thus have
+\[
+                  L_a D^\alpha p=D^\alpha P_{\alpha_a}p .
+\]
+The same transport by interior steps identifies the bits. Applying the formula twice gives the true product, and cancelling $D^\alpha$ gives the true fixed-point test. The instructions therefore hold at every origin.
+
+Conversely use the five cyclic coordinates, their equal-phase bits and the next single wall on each diagonal, taking either constant expectation on a line of double walls. At phase $i$ of $a$, let $L_a$ act by $P_i$ on the solution factor. Use identity and zero for unused registers and fill the prescribed bits, counter and parser. This satisfies every rule.
+\end{proof}
+
+\begin{proof}[Completion of Proposition~\ref{fixedwords}]
+If $e$ halts, use the perfect action and Lemma~\ref{wire}. To compute a tolerance on every input we test when approximate grid data force a majority of good origins. In a finite diagram let $O$ be the origins. Use the transported generator words on the entire set. An origin is good if every successive generator visit in evaluating the original challenge, including inverse steps, stays in $O$, and the computed challenge passes. This is a finite-radius event for fixed $e$. Restrict each generator word to the points of $O$ sent into $O$ and arbitrarily complete this injection to a permutation of $O$. Inverse steps with both ends inside agree as well. If $O$ is nonempty and more than half its members are good, the completed action passes the original challenge with probability greater than $1/2$. The imported gap then implies that $e$ halts.
+
+For increasing radii $r$ containing those events, test rational linear feasibility for probability laws on rooted coloured radius-$r$ balls. Enumerate partial graphs with one consistent edge and inverse per generator in the interior, retaining all coincidences of endpoints. The degree bounds give finite lists. Require the radius-$(r-1)$ law to agree after each generator move. Bound the failure probability and both absolute density errors by $1/r$. Impose one more linear constraint,
+\[
+ \Prb(\text{good origin})\le\tfrac12\Prb(\text{origin}).
+\]
+This includes the case of no origins. A perfect grid built from a halting action violates this last constraint, since all its origins are good.
+
+If feasible indefinitely, take convergent subsequences of every smaller ball law by diagonal selection. The consistent limit laws define a random diagram by successively extending balls conditionally. Interior edges give permutations and the law is invariant. All rules hold everywhere almost surely, and the limiting report means are $1/L,1/L^2$. Lemmas~\ref{side} and \ref{wire} imply origin probability $L^{-5}$ and that every origin is good. Indeed the instructions hold also at every intermediate origin, so the register definitions evaluate the original words. The last constraint would give $L^{-5}\le L^{-5}/2$. Thus rational elimination finds an infeasible radius $r$ for every $e$. At that radius, rooting any finite diagram uniformly meets the invariance conditions. If its three errors are at most $1/r$, it must have a strict majority of good origins, so the completion applies.
+
+Finally encode each colour bit by two additional permutations, exactly one fixing the point, with the first one's fixed-point report as the bit. A finite solution lifts to two copies by swapping twins for the nonfixing permutation and preserving the original action in each copy. Add and test a bit for $W_1W_2$. A lookup at $wp$ uses conjugation by $w$. Test equality of images by a quotient word. Reading the first report even on invalid pairs preserves the designated densities. Let $K$ count the bit lookups. Each moved root is uniform, so a union bound bounds the coloured failure fraction by $(1+K)$ times the uncoloured failure. Thus $\eps_e=1/[r(1+K)]$ works. The search computes this number on every input, although the exclusion is needed only for nonhalting programs.
+\end{proof}

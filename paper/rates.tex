@@ -1,0 +1,34 @@
+\section{Rates, assistance and continuity}\label{rates}
+All logarithms are base two unless written $\ln$. Use $H$ for classical entropy, $h_2$ for binary entropy, $S$ for von Neumann entropy, and $S_B$ for the entropy at laboratory $B$. We group tensor factors by laboratory. Write $\Phi_d^{AB}$ for a uniform pair of Schmidt rank $d$, $G_z=\sum_i\sqrt{z_i}\ket{i,i,i}$, and $G$ for the uniform binary GHZ state.
+
+We use finite-dimensional quantum systems and local instruments with classical outcomes. Allowing almost surely terminating protocols and channel limits gives the same rates by Lemma~\ref{trees}. A rate $r\ge0$ is achievable if LOCC channels on $X^{\otimes n}$ produce states at trace distance tending to zero from $Y^{\otimes\lceil rn\rceil}$. We identify unit vectors with their pure states when appropriate. Trace distance is half the trace norm of the difference. For target-projector expectation $1-\eps$, testing that projector and taking purifications bound the distance between $\eps$ and $\sqrt\eps$. Thus we can equally use purified distance. Discards and rounding do not change the supremum.
+
+\paragraph{Imported duality.}
+Let $\cK$ comprise the real functions $E$ on pure triples of all finite dimensions that are fully additive, monotone on average under LOCC, normalized by $E(G)=1$ and asymptotically continuous in the sense of \cite[Def.~3.13]{vdual}. We call their values scores. Vrana \cite[Def.~3.1, Thms.~1.1, 4.2, (39)--(42)]{vdual} gives the following infimum for the rate with $\lfloor\delta n\rfloor$ extra copies of $G$ for every $\delta>0$,
+\begin{equation}\label{dual}
+ \inf_{\substack{E\in\cK\\ E(Y)>0}}\frac{E(X)}{E(Y)}.
+\end{equation}
+The empty infimum is $+\infty$. For a direct sum with orthogonal summands at every party, \eqref{sum} follows by induction from Vrana's two-summand formula \cite[(39)]{vdual}. The continuity bound \eqref{mod} applies to two unit vectors in total dimension $d$ at purified distance $v<1$.
+\begin{align}
+ E\left(\bigoplus_i\sqrt{p_i}\,X_i\right)&=H(p)+\sum_i p_i E(X_i),\label{sum}\\
+ |E(X)-E(X')|&\le M_d(v)\nonumber\\
+ &:=\frac{(1+\sqrt v)^4-1+v^2}{1-v^2}\log d+
+ \frac{(1+\sqrt v)^4}{1-v^2}h_2\left(\frac1{1+\sqrt v}\right).\label{mod}
+\end{align}
+Purified distance here is bounded by vector norm distance. Scores vanish on product vectors by additivity and local equivalence. Discard gives nonnegativity, and local preparation with teleportation gives the bound $2\lceil\log d\rceil$, since $G$ supplies either link. Cut entropies belong to $\cK$ by purity, concavity on the unmeasured side and entropy continuity.
+
+\begin{lem}[Removing assistance]\label{remove}
+The unassisted $R(X,Y)$ equals \eqref{dual}. If $X$ has rank at least two on each cut, all $E(X)$ have a common positive lower bound, effectively obtainable for algebraic $X$.
+\end{lem}
+\begin{proof}
+Contract $C$ in $X$ and consider the linear space of resulting $AB$ matrices. If all nonzero matrices have rank one, fix one such matrix. Every other one shares its left or its right factor up to scale, since otherwise their sum has rank two. Two members sharing only opposite factors with the fixed one would themselves have rank-two sum. Thus there is a common factor on one side, contradicting the cut hypothesis. A projection at $C$ followed by local filtering of two nonzero Schmidt coefficients therefore gives an $AB$ Bell pair with positive probability. Obtain $AC$ in the same way on a separate copy and join the pairs into $G$. Algebraic contractions giving a nonzero minor can be found by enumeration, with computable filter probabilities. If the combined probability is $p$, average monotonicity gives $2E(X)\ge p$.
+
+As in the observation following \cite[Def.~3.1]{vdual}, independent trials on an additional fraction of inputs supply the required GHZ copies with vanishing shortage probability at any yield below $p/2$. Take the supply fraction $\delta$ arbitrarily small, charging the extra inputs to the denominator. This proves equality of the suprema.
+
+A product target gives infinity. A product source cut across which the target is entangled gives zero by that cut score. On a common split with entangled target the active pair entropy ratio is attained by measuring the Schmidt type to concentrate, then truncating the target to a typical support and teleporting the compressed half \cite[Secs.~II--III and V]{bbps}. Indeed the logarithm of the type size divided by $n$ converges in probability to the source entropy, while surprisal at most the target entropy plus any fixed slack per copy retains probability tending to one. That cut bounds \eqref{dual} from above, finishing all cases.
+\end{proof}
+
+Thus $R\ge1$ means $E(X)\ge E(Y)$ for all $E$, so common tensor factors cancel in this comparison. If $E(Y)\ge b_0>0$, $E(X)\le C_{\rm s}$ and each score changes by at most $a<b_0/2$, uniformly in $E$, subtracting the ratios before taking infima gives
+\begin{equation}\label{ratio}
+ |R'-R|\le (2/b_0+4C_{\rm s}/b_0^2)a .
+\end{equation}

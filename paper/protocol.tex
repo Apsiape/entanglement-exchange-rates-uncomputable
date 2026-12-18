@@ -1,0 +1,46 @@
+\section{A coherent conversion from a perfect action}\label{protocol}
+Fix a perfect finite action on $m$ vertices. As in Xiao \cite[Sec.~4.2]{xiao}, choose the auxiliary colouring once, sample independent uniform identifiers and propagate colours. Independently given these identifiers, draw one common representative per edge. Let $P$ be the resulting law of the $m$ symbols and $q$ their average marginal. The whole structural string is equivalent on its support to the identifier list $U$ and the edge representative list $R'$.
+
+Let $F$ contain all $m$ records. Even conditional on $U$, its law is a fixed permutation of $mg$ independent copies of $w_*$ by \eqref{mom}. Thus $F$ is independent of $U$, including with loops or repeated edges. The report and slot constraints hold, as does the independence in \eqref{constraints} since the identifier law is the same at every site. Concavity and subadditivity give
+\[
+       0\le\Delta=H(w_q)-H(F)/m=H(w_q)-gH(w_*)\le 2b.
+\]
+Choose $z$ with $H(z)=\Delta$. We must produce the corresponding shared coherence while matching slots across copies.
+
+\begin{lem}[Permuting a coherent record]\label{code}
+Suppose a source is $\sum_h\sqrt{q(h)}\ket h_A\ket{\theta_h}$, where the attached unit vectors, possibly involving all parties, contain duplicate basis records at $B,C$ with conditional law $w(\cdot\mid h)$. For any block law $P$ of length $m$ with average marginal $q$, let $F$ be the record obtained by the product of the individual conditional laws given the block. At first order one can obtain
+\[
+       X[P]=\sum_{\mathbf h}\sqrt{P(\mathbf h)}
+             \ket{\mathbf h}_A\bigotimes_{i=1}^m\ket{\theta_{h_i}}
+\]
+per $m$ sources, and $H(w_q)-H(F)/m$ GHZ bits per source, using LOCC with sublinear extra pairs. The joint output error vanishes.
+\end{lem}
+\begin{proof}
+Take $N$ a multiple of $m$. To encode a uniform index $j$ among $J_{\rm code}$ possibilities, permute the $N$ sites of $N/m$ independent blocks by $\pi_j$. Choose these permutations independently and uniformly. Decode by testing the inverse permutations against the typical block-record set, using a fixed fallback for ambiguity. With high probability the actual record is typical and its site type is close to $w_q$, by concentration on independent blocks. The typical set has size at most $2^{N(H(F)/m+\eps)}$. In the random code, conditional on the sent record and index, each wrong inverse permutation gives a uniform element of its type class. The class has size at least $2^{N(H(w_q)-2\eps)}$ by the multinomial estimate. A union bound gives a fixed code with vanishing mean error whenever $\log J_{\rm code}/N$ has fixed positive slack below the difference. Use powers of two, or the identity code of size one at zero rate.
+
+Begin with $n=N+\lceil N^{3/4}\rceil$ independent sites. Party $A$ measures the structural type $c$. Except with vanishing probability every count differs from $nq(h)$ by at most $N^{2/3}$ and no absent symbol occurs. The conditional vector has equal amplitudes on its type class $\mathcal T_c$, with attached systems. Condition $P^{\otimes N/m}$ on having each count at most $c_h$. This removes $o(1)$ mass uniformly for these types since $q(h)N^{3/4}>2N^{2/3}$ eventually for each positive entry, and block counts concentrate. Call the conditioned law $P_c$. For each string $z$ in it append a deterministic ordered remainder $r_c(z)$ restoring type $c$.
+
+For each outer permutation $\pi$ of $n$ sites use the following Kraus operator at $A$ on the type subspace,
+\[
+ \ket x\longmapsto
+ \sum_{j,z:\ x=\pi((\pi_j z),r_c(z))}
+ \sqrt{\frac{|\mathcal T_c|P_c(z)}{n!\,J_{\rm code}}}\ket{j,z}.
+\]
+For fixed $\pi$ different columns have disjoint supports. For each $(j,z)$ exactly $n!/|\mathcal T_c|$ outer permutations give any specified $x$. Summing the squared column norms over $\pi$ therefore gives one. Announce $\pi$ and undo it on all attached systems. Teleport the remote parts of the $o(n)$ remainder slots to $A$, who unprepares them controlled by $z,c$. This avoids disclosing residual counts. We may now drop the conditioning in the comparison vector at norm cost $o(1)$ by $(\sqrt p-\sqrt q)^2\le |p-q|$.
+
+Both remote parties reversibly append their decoded indices from the records. The norm difference from appending two correct copies is at most twice the square root of the mean error by orthogonality of the labels and records. Undo $\pi_j$ on all attached systems controlled by the respective indices. In the comparison vector the three index registers factor as uniform GHZ of size $J_{\rm code}$ and the rest is $X[P]^{\otimes N/m}$. Use a fallback on atypical types and let slack decrease by diagonalization.
+\end{proof}
+
+\paragraph{Erasing the representatives.}
+Use $t$ blocks. Party $A$ relabels the string as $U^t,(R')^t$, and $B$ already has $U^t,F^t$. Write $h_c=H(R'\mid U,F)$ and set
+\[
+ l_+=\lceil t(h_c+\eps)\rceil,\qquad
+ l_-=\max(0,\lfloor t(h_c-\eps)\rfloor).
+\]
+Two functions of $(R')^t$ suffice. Independent uniform assignment to $2^{l_+}$ bins allows recovery given the bin and $U^t,F^t$. Decode among strings of conditional mass at least $2^{-t(h_c+\eps/2)}$. The true string is eligible with probability tending to one and expected collision probability is at most $2^{-t\eps/2}$. A separate assignment to $2^{l_-}$ bins gives a string nearly uniform and independent of $U^t,F^t$ in variation. For positive length retain conditional probabilities at most $2^{-t(h_c-\eps/2)}$, losing vanishing average mass. The sum of variances of bin masses is bounded by the sum of squares of retained probabilities. Cauchy--Schwarz bounds expected absolute deviation summed over bins by $2^{(l_--t(h_c-\eps/2))/2}$. Restore the omitted mass and fix good functions.
+
+Party $A$ coherently copies the first bin to $B$. Per bit add it to the local half of a Bell pair, measure that half and send the uniform outcome for a correction at $B$. The temporary message at $A$ can be uncomputed. The $J_0$ pairs per site suffice since $h_c\le m\log|\cH|$. Party $B$ decodes into a fresh register. As before replacing this by a correct copy costs $o(1)$ in norm. Now $B$ erases the received message by recomputation, reconstructs each $h$, undoes the phases on its half of each tag and uncomputes its workspace, keeping the decoded copy of $(R')^t$. This releases $\Phi_M^{BC}$ per site. Rearrange the incoming slots at all laboratories by the fixed matching, including records and sign references. Given the rearranged records all remaining signal data are independent of the representatives.
+
+Both $A$ and $B$ compute the second bin. Party $A$ measures the old representative register in a Fourier basis and sends the result for phase correction on the copy at $B$. On each nonempty fibre of $U^t,F^t$ and the bin, the remaining representative vector has the known square-root conditional amplitudes, with all other systems constant on that fibre. Party $B$ can rotate it to a fixed vector. By the extraction estimate and the square-root inequality the bin now gives $l_-$ independent Bell bits up to vanishing norm error. The identifiers yield the uniform $AB$ pairs and the records and data give the paired target.
+
+The Bell shortage is at most $2t\eps+2$. Take $\eps=t^{-1/4}$ for binning, using bounded surprisal on the positive support. To convert the GHZ yield to $G_z$ copies, truncate to typical support and transform a uniform label of size $d$ to the padded truncated distribution $p$. Use diagonal factors $\sqrt{p_{i+s\bmod d}}$ at $A$ for outcome $s$, followed by a common cyclic shift. Their squared factors sum to one at each $i$. Choose decreasing slack slowly enough for all errors to vanish, paying sublinear shortages, including teleportation, from extra copies of the common $G$ and preserving the main supply. For any fixed slack the construction works at all large lengths by discarding bounded block remainders and reserving the stated overhead. This proves the halting direction of Proposition~\ref{dich}.

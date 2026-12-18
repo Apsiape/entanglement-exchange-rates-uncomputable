@@ -1,0 +1,139 @@
+\section{Simultaneous realization of the signals}\label{real}
+We adapt the two randomizations in Xiao \cite[Sec.~9, (36)--(40)]{xiao}. We need heterogeneous groups, real amplitudes and one coherently copied record. In particular correlations between input groups must be allowed.
+
+\begin{lem}[Real isometry with a shared record]\label{iso}
+For the marginal families of Section~\ref{grow} one can construct a real algebraic isometry $V$ and an integer $T$ such that for every $n$ and every complex input density matrix $\omega$ with letter diagonal $p$ (ignoring auxiliary inputs),
+\[
+          S(B^n)-S(C^n)\le f_n(p)+n(T+1).
+\]
+For a diagonal letter state tensored with maximally mixed auxiliaries the difference is at least $f_n(p)+n(T-1)$. For each fixed record the corresponding unnormalized map factors over the structural group, one row group and $b$ separate column groups. The structural map has the removable form \eqref{struct}.
+\end{lem}
+
+\begin{proof}
+Write the record coherently with factors $\sqrt{w(f\mid h)}\ket{f,f}_{BC}$ and then apply the group isometries specified below. Use the diagonal filter $D_f^{\rm in}$ with entries $\sqrt{w(f\mid h)}$. Each receiver sees diagonal records because the other has a copy. Their common probability is $\tr D_{\mathbf f}\omega D_{\mathbf f}$ with $D_{\mathbf f}=\bigotimes_iD^{\rm in}_{f_i}$. The residual input before the group maps is $D_{\mathbf f}\omega D_{\mathbf f}$ divided by this probability on nonzero branches. Its letter diagonal is precisely the classical posterior. The copied label entropies cancel. We therefore work at fixed records with $N=(b+2)n$ groups and arbitrary correlations.
+
+\subsection*{Tags and random orthogonal matrices}
+For symbol $i$ of a group take a real purification of the product of its two prescribed signals by a positive square root. Append a $BC$ maximally entangled tag with signs from row $i$ of a Walsh matrix of order the least power of two covering the alphabet. Denote the resulting unit vectors by $\psi_i$. The tags make them orthogonal. Use common bounds $m_0$ on alphabet size, $e_0$ on the $C$ dimension including the tag, and $h_0$ on purifying dimension, padding the latter to equality in each data group. The structural group needs no purification register. Give every group an auxiliary input $Z$ of dimension $d_z$, a power of two. For each symbol choose independently a uniform signed real Pauli matrix, a bitwise translation times a Walsh modulation times an independent sign. Write the entire choice $r$ coherently at both receivers and send $U_{i,r}Z$ to $B$. Thus the structural group acts by
+\begin{equation}\label{struct}
+ \ket h\ket z\ \longmapsto\
+ \ket{K(h)}_B\ket{\Phi_h}_{BC}
+ \frac1{\sqrt{|\mathcal R|}}\sum_{r\in\mathcal R}
+            \ket{r,r}_{BC} U_{h,r}\ket z_B ,
+\end{equation}
+where $\Phi_h$ is its tag of size $m_h$. Each table branch before the second stage is isometric after removing its scalar weight. The table choices are independent and uniform across groups and letters. The two controls at $B$ can be undone knowing $h$. Use the same data map at every occurrence of a given group type and inclusion pattern. In particular all column groups use the same two maps.
+
+Temporarily leave the purifying registers unassigned and trace out the last auxiliary inputs described below. Write $b_r,t_r$ for the $B,C$ marginals conditional on the tables, and $\tau_0=\EE t_r$. Random signs kill distinct-symbol terms. The translations and modulations depolarize $Z$ by entry orthogonality. Thus the average marginals equal the ideal signal mixtures with maximally mixed tag halves and with extra maximally mixed $Z$ outputs at $B$. For diagonal symbols and independent maximally mixed auxiliaries this holds for each table. In general $\EE S(b_r)\le S(\EE b_r)$, and we claim that for $0<s<1$,
+\begin{equation}\label{first}
+ S(\tau_0)-\EE S(t_r)
+ \le N\big[s\log e_0+\log(1+2m_0^2 d_z^{-s})\big].
+\end{equation}
+
+Put $E_{ij}=\tr_{B H_0}\ket{\psi_i}\bra{\psi_j}$ with $H_0$ the purifying register, using tensor products for strings. For input blocks $\omega_{ij}$ on the $Z$ systems, the term in $t_r$ is $E_{ij}\tr(U_j^*U_i\omega_{ij})$. Group distinct strings by their nonempty difference set $S$ and ordered substrings $\alpha,\beta$ there, summing over common symbols $v$ elsewhere. The contribution is
+\begin{align*}
+ R_{\alpha\beta}&=\sum_v\tr_{Z_{S^c}}(\omega_{\alpha v,\beta v})\otimes E_{vv},\\
+ T_{\alpha\beta}&=E_{\alpha\beta}\otimes
+ \tr_{Z_S}\big[(U_\beta^*U_\alpha\otimes I)R_{\alpha\beta}\big].
+\end{align*}
+Relative matrices at different positions are independent uniform group elements on the difference set. Uniform translation forces equal displacements of paired entries, and averaging Walsh signs forces equal column indices, giving entry covariance $\delta_{iu}\delta_{jv}/d_z$. Consequently
+\[
+ \EE T_{\alpha\beta}T_{\alpha\beta}^*
+ =d_z^{-|S|} E_{\alpha\beta}E_{\beta\alpha}\otimes
+        \tr_{Z_S}(R_{\alpha\beta}R_{\beta\alpha})
+ \le d_z^{-|S|}\tau_\alpha,\qquad
+ \tau_\alpha=E_{\alpha\alpha}\otimes\tr_{Z_S}R_{\alpha\alpha}.
+\]
+Indeed both block arrays are positive with diagonal blocks of norm at most one, so each off-diagonal factors through a contraction between the diagonal square roots. Also $\sum_\alpha\tau_\alpha=\tau_0$. The two-by-two block with diagonals $\tau_\alpha,\tau_\beta$ and off-diagonal $T_{\alpha\beta}$ is positive for each table, by keeping the two alternatives on $S$ and dephasing the other coordinates. Increasing the first diagonal to $\tau_0$ and using its Schur complement gives $\tr T_{\alpha\beta}^*\tau_0^+ T_{\alpha\beta}\le1$, with $+$ inverse on support. The preceding expectation estimate also bounds its expectation by $e_0^N d_z^{-|S|}$. Use the smaller bound, at most $(e_0^N d_z^{-|S|})^s$.
+
+Distinct characters of the independent signs are orthogonal. For fixed $S$, equal characters require the same unordered pair at each position of $S$. Each character class $\mathcal A$ thus contains at most $2^{|S|}$ ordered pairs. Write $\norm{T}_0^2=\tr T^*\tau_0^+T$. Cauchy--Schwarz within one class gives
+\[
+ \EE\Big\lVert\sum_{(\alpha,\beta)\in\mathcal A}T_{\alpha\beta}\Big\rVert_0^2
+ \le 2^{|S|}\sum_{(\alpha,\beta)\in\mathcal A}\EE\norm{T_{\alpha\beta}}_0^2 .
+\]
+There are at most $m_0^{2|S|}$ ordered pairs in total for this $S$. The diagonal contributes $\tr\tau_0=1$. Summing over $S$ gives
+\[
+ \EE\tr t_r^2\tau_0^+
+ \le 1+e_0^{Ns}\!\!\sum_{\varnothing\ne S\subseteq[N]}(2m_0^2d_z^{-s})^{|S|}
+ \le e_0^{Ns}(1+2m_0^2d_z^{-s})^N .
+\]
+On nested supports the relative entropy satisfies $D(\xi\Vert\eta)\le\log\tr\xi^2\eta^+$ by scalar Jensen on eigenvalue ratios with weights $\xi_i|\langle i|j\rangle|^2$ in the two eigenbases. Average and use concavity of log to prove \eqref{first}.
+
+\subsection*{Assigning the purifying registers}
+At the $N'=(b+1)n$ data groups combine $H_0$ with a last input of dimension $\kappa_0=\Delta_0 L_{\rm row}/h_0$, where $L_{\rm row}\ge2$ is a multiple of $h_0$ and $\Delta_0$ a power of two. Put $M_0=\Delta_0 L_{\rm row}$. Choose a uniform permutation of the coordinates onto a $\Delta_0$ by $L_{\rm row}$ grid. With probability $2/(M_0+2)$ select a common uniform column in all rows, otherwise use one flat unit vector per row with independent fair signs on its entries. The rows define a coisometry $W_l$ to a space of dimension $\Delta_0$ at $B$, where $l$ labels the whole choice of probability $w_l$. Write $B_l=L_{\rm row} W_l^*W_l$. Use the map
+\[
+               \sum_l\sqrt{w_l L_{\rm row}}\, W_l\otimes\ket{l,l}_{BC}.
+\]
+Its isometry condition is $\EE B_l=I$. The second moment is
+\begin{align}
+ \EE(B_l)_{ij}(B_l)_{uv}
+  &=a_1\delta_{ij}\delta_{uv}+b_1(\delta_{iu}\delta_{jv}+\delta_{iv}\delta_{ju}),\nonumber\\
+ a_1&=1-\frac{2(L_{\rm row}-1)}{(M_0-1)(M_0+2)},\qquad
+ b_1=\frac{M_0(L_{\rm row}-1)}{(M_0-1)(M_0+2)}.\label{design}
+\end{align}
+For the coordinate choice equal diagonal products average to $L_{\rm row}$, distinct ones to $L_{\rm row}(\Delta_0-1)/(M_0-1)$ by sampling a subset of size $\Delta_0$. For flat rows the diagonal is one. Off-diagonals have mean zero by signs, with only equal and reversed pairs surviving, each requiring the same row with probability $(L_{\rm row}-1)/(M_0-1)$. Mixing gives \eqref{design}, including equal diagonal value $a_1+2b_1$. In particular $a_1\le1$ and $b_1\le1/\Delta_0$.
+
+\paragraph{The conditional entropy estimate.}
+Fix the earlier tables. Let $\xi$ be any state on measured systems $M^{N'}$ and spectator $R$. The output $Y_0$ has dimension $d_Y=\Delta_0$ if kept, one if discarded. Write the classical label and output state as $\Gamma=\bigoplus_{\mathbf l} w_{\mathbf l} Z_{\mathbf l}$ with product reference weights removed in the blocks. The average spectator state is $\xi_R$. Thus
+\[
+ S(R)+N'\log d_Y-S(RY_0^{N'}\mid\mathbf l)
+ \le D\left(\Gamma\,\middle\Vert\, w^{\otimes N'}\otimes
+               I/d_Y^{N'}\otimes\xi_R\right),
+\]
+since the difference is the divergence of the true label law from its reference law. For an input matrix unit $ij$ let $A_l(y,z;i,j)$ denote the single-site output entry without the reference probability. Its averaged kernel, summing over $y,z$ against the conjugate entry with indices $u,v$, has form
+\[
+               c\delta_{ij}\delta_{uv}
+              +f\delta_{iu}\delta_{jv}+g\delta_{iv}\delta_{ju}.
+\]
+Discarding gives $A_l=(B_l)_{ji}$ and $(c,f,g)=(a_1,b_1,b_1)$. Keeping the output for a maximally mixed independent last input gives $M=H_0$ and
+\[
+           A_l(y,z;i,j)=(L_{\rm row}/\kappa_0)\sum_t W_l(y,it)\overline{W_l(z,jt)} .
+\]
+Summing over $y,z$ gives
+\[
+ \frac1{\kappa_0^2}\sum_{t,t'}\EE (B_l)_{ut',it}(B_l)_{jt,vt'}
+ =b_1\delta_{ij}\delta_{uv}
+ +\frac{a_1}{\kappa_0}\delta_{iu}\delta_{jv}
+ +\frac{b_1}{\kappa_0}\delta_{iv}\delta_{ju}.
+\]
+Only the pairing $i=j,\ u=v$ leaves $t,t'$ free. The other two terms require $t=t'$.
+
+Apply the spectral Jensen bound to $\Gamma$. Before taking the logarithm the quantity to bound is
+\[
+ d_Y^{N'}\sum_{\mathbf l}w_{\mathbf l}\,
+ \tr\!\left[Z_{\mathbf l}^2(I\otimes\xi_R^+)\right].
+\]
+Expand the product of the single-site kernels. Choose $c$ outside $S\subseteq[N']$, $g$ on $U\subseteq S$ and $f$ on $S\setminus U$. The $c$ factors trace out the corresponding inputs in each copy. Write $X_{ij}$ for the $R$-blocks of $\xi_{M_S R}$ and $\pi_U(i,j)$ for the pair obtained by swapping $i_a,j_a$ at each $a\in U$. The remaining contraction satisfies
+\[
+ \left|\sum_{i,j}\tr X_{ij} X_{\pi_U(i,j)}^*\xi_R^+\right|
+ \le \sum_{i,j}\tr X_{ij} X_{ij}^*\xi_R^+
+ =\tr\!\left[\xi_{M_S R}^2(I\otimes\xi_R^+)\right].
+\]
+Indeed $\pi_U$ permutes the blocks without changing the weight on $R$, so the two families have equal norm in weighted Cauchy--Schwarz. This holds for complex blocks as well. Summing $f^{|S|-|U|}g^{|U|}$ over $U$ gives the entropy deficit bound
+\begin{equation}\label{kernel}
+ \log\left[
+ d_Y^{N'}\sum_{S\subseteq[N']} c^{N'-|S|}(f+g)^{|S|}
+       \tr\!\left(\xi_{M_S R}^2(I\otimes\xi_R^+)\right)\right].
+\end{equation}
+
+The trace there is at most $\min((\dim M)^{|S|},\dim R)$. For this minimum $r$, a pure-state Schmidt decomposition after applying the inverse spectator square root gives $\xi_{M_S R}\le r I\otimes\xi_R$ for pure states, then by summation for mixtures. Conjugate by the inverse square root and use $A^2\le rA$ for the resulting positive matrix $A\le rI$, then trace back with $I\otimes\xi_R$.
+
+For $C$ discard $Y_0$ and let $R$ be all first-stage $C$, of dimension at most $e_0^N$. Interpolate the trace bound by $M_0^{(1-z)|S|}e_0^{Nz}$ for $0<z<1$. The loss is at most
+\[
+               Nz\log e_0+N'\log(1+2L_{\rm row}^{1-z}\Delta_0^{-z}).
+\]
+For $B$ the gain is at most $N'\log \Delta_0$ by concavity and subadditivity. This and \eqref{first} give the upper estimate. For the diagonal law with mixed auxiliaries the conditional $C$ entropy cannot increase upon revealing the last labels. At $B$ keep the output with the second kernel and bound the trace by $h_0^{|S|}$. The deficit from the full gain is at most
+\[
+ N'\log[\Delta_0(b_1+(a_1+b_1)h_0/\kappa_0)]\le N'\log(1+2h_0^2/L_{\rm row}).
+\]
+
+\paragraph{Sizes.}
+The tag contributions and both copied label entropies cancel between receivers. The offset per letter is
+\begin{equation}\label{offset}
+                  T=(b+2)\log d_z+(b+1)\log \Delta_0 .
+\end{equation}
+For explicit choices put $\epsilon=1/[8(b+2)]$ and $s=z=\epsilon/(1+\lceil\log e_0\rceil)$. Take the least allowed $L_{\rm row}$ with $2h_0^2/L_{\rm row}<\epsilon/2$, then powers of two $d_z,\Delta_0$ large enough for $2m_0^2 d_z^{-s}<\epsilon/2$ and $2L_{\rm row}^{1-z}\Delta_0^{-z}<\epsilon/2$. Thus
+\[
+ (b+2)\big[s\log e_0+\log(1+2m_0^2 d_z^{-s})+z\log e_0\big]
+ +(b+1)\log(1+2L_{\rm row}^{1-z}\Delta_0^{-z})<1
+\]
+and $(b+1)\log(1+2h_0^2/L_{\rm row})<1$, by $\log(1+x)\le2x$. All choices use finite algebraic tests, uniform over the records. The argument also applies with the structural group replaced by its fixed ideal pairs and independent uniform identifier, omitting that group's error. This proves both estimates.
+\end{proof}
